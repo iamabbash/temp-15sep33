@@ -1,0 +1,3 @@
+# local-only
+jarvis/database-local.sh
+.env

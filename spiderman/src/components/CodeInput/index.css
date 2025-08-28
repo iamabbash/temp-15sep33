@@ -1,0 +1,42 @@
+.selected-shape {
+    width: 43pt;
+    height: 43pt;
+}
+
+.char-field {
+    width: 45pt;
+    height: 45pt;
+    font-size: 24pt;
+    padding: 0;
+    text-align: center;
+    border: 1px solid black;
+    background: white;
+    margin: 4pt;
+}
+
+.button-image-shape {
+    width: 43pt;
+    height: 43pt;
+}
+
+.spaced {
+    margin: 4pt;
+}
+
+.hidden-element {
+    display: none;
+}
+
+.option-label {
+    display: inline-block;
+    margin-left: 4pt;
+    margin-right: 20pt;
+}
+
+.centered {
+    text-align: center;
+}
+
+.m-t-20p {
+    margin-top: 20px;
+}
