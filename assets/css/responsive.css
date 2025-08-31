@@ -47,9 +47,9 @@
         }
     }
     .top-left img {
-        max-width: 125px;
-        left: -17px;
-        top: -26px;
+        max-width: 180px;
+        left: 20px;
+        top: -20px;
     }
 }
 
@@ -450,8 +450,8 @@
         color: #fff;
     }
     .top-left img {
-        max-width: 120px;
-        top: -13px;
+        max-width: 180px;
+        top: -20px;
     }
     .fx-wrp {
         display: block !important;

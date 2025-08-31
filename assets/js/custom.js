@@ -136,3 +136,31 @@ const swiper = new Swiper('.swiper', {
         }
     }
 });
+
+// Register Now button click toggle effect
+document.addEventListener('DOMContentLoaded', function() {
+    const registerBtn = document.querySelector('.top-right a');
+
+    if (registerBtn) {
+        registerBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Toggle active state
+            this.classList.toggle('active');
+
+            // If activated, scroll to target after animation
+            if (this.classList.contains('active')) {
+                setTimeout(() => {
+                    const targetElement = document.querySelector(this.getAttribute('href'));
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }, 400);
+            }
+        });
+    }
+
+});
