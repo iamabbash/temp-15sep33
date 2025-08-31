@@ -124,7 +124,7 @@ header {
     text-transform: uppercase;
     position: relative;
     overflow: hidden;
-    transition: all 0.4s ease;
+    transition: all 0.9s ease;
     background: linear-gradient(90deg, #3F186A 0%, #3F186A 50%, transparent 50%, transparent 100%);
     background-size: 200% 100%;
     background-position: 100% 0;
@@ -150,9 +150,9 @@ header {
     color: #fff;
 }
 
-.top-right a.active span {
+/* .top-right a.active span {
     background: #FFCC81;
-}
+} */
 
 .top-right a.active span img {
     transform: translateX(4px) translateY(-2px);
@@ -325,16 +325,14 @@ header {
 }
 
 .enquire-form {
-    position: absolute;
+        position: absolute;
     right: 12px;
-    top: 109px;
-    max-width: 410px;
-    background: linear-gradient(180deg, rgba(63, 24, 106, 0.95) 0%, rgba(0, 14, 56, 0.95) 100%);
+    top: 172px;
+    max-width: 328px;
     border-radius: 15px;
-    padding: 35px 30px;
+    padding: 20px 10px;
     backdrop-filter: blur(25px);
     width: 100%;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -343,7 +341,7 @@ header {
     color: #ffffff;
     margin: 0 0 30px 0;
     font-family: 'museo_sans700';
-    text-align: center;
+    text-align: left;
     font-weight: 700;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
@@ -351,7 +349,7 @@ header {
 .custom-form {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 15px;
 }
 
 .form-group {
@@ -361,37 +359,43 @@ header {
 .form-input {
     width: 100%;
     padding: 15px 18px;
-    border: none;
+    border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 14px;
     font-family: "Open Sans", sans-serif;
-    background: rgba(255, 255, 255, 0.9);
-    color: #333;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
     box-sizing: border-box;
     transition: all 0.3s ease;
 }
 
 .form-input:focus {
     outline: none;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
 }
 
 .form-input::placeholder {
-    color: #999;
+    color: rgba(255, 255, 255, 0.7);
     font-weight: 400;
+    font-size: 14px;
 }
 
 .form-select {
     appearance: none;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.1);
     cursor: pointer;
-    color: #333;
+    color: #ffffff;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23ffffff" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
 }
 
 .form-select option {
-    background: #ffffff;
-    color: #333;
+    background: #6B46C1;
+    color: #ffffff;
     padding: 10px;
 }
 
@@ -400,16 +404,16 @@ header {
     border: none;
     padding: 0;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
     font-family: "Open Sans", sans-serif;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     transition: all 0.3s ease;
-    margin-top: 15px;
-    width: 100%;
-    display: flex;
+    margin-top: 20px;
+    width: auto;
+    display: inline-flex;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -417,32 +421,35 @@ header {
 .submit-btn::before {
     content: "→";
     background: #ffffff;
-    color: #3F186A;
-    padding: 15px;
+    padding: 12px 15px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
-    min-width: 60px;
+    min-width: 50px;
     transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
 }
 
 .submit-btn::after {
     content: "SUBMIT";
-    background: #3F186A;
     color: #ffffff;
-    padding: 15px 20px;
+    padding: 12px 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 1;
     transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
 }
 
 .submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 .submit-btn:hover::before {
@@ -450,7 +457,7 @@ header {
 }
 
 .submit-btn:hover::after {
-    background: #2d1054;
+    background: #553C9A;
 }
 
 .inp {
@@ -1186,14 +1193,14 @@ footer {
 }
 
 .fixed .top-right a span {
-    background: #FFCC81;
+    /* background: #FFCC81; */
     padding: 14px 15px;
 }
 
-.fixed .top-right a {
+/* .fixed .top-right a {
     border: 2px solid #FFCC81;
     color: #FFCC81;
-}
+} */
 
 .cnt {
     font-size: 1.5rem;
