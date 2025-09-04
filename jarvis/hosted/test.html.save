@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+ <head>
+  <title>TinkRcode</titl
+
+
+
+k
+e>
+  <script src="app/spiderman.js"></script>
+ </head>
+ <body>
+  <div id="app"></div>
+ </body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <script>
+      // Get the current URL
+      const url = new URL(window.location.href);
+
+      // Get the URLSearchParams object
+      const params = new URLSearchParams(url.search);
+
+      // Get individual parameter values
+      const JWT_AuthToken = params.get('auth');
+      const accountPermissions = params.get('permissions');
+      const isImpersonate = params.get('impersonate');
+
+      // store jwt token locally
+      if (!localStorage.getItem("access_token")) {
+        localStorage.setItem('access_token', JWT_AuthToken);
+      }
+
+      // store permissions locally
+      if (!localStorage.getItem("permissions")) {
+        localStorage.setItem('permissions', accountPermissions);
+      }
+
+      // If impersonating account, update the permissions and jwt token
+      if (isImpersonate) {
+        localStorage.setItem('access_token', JWT_AuthToken);
+        localStorage.setItem('permissions', accountPermissions);
+      }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/res/site.css">
+    <link rel="stylesheet" href="/res/pure.css">
+    <title>TinkRworks</title>
+  </head>
+  <body>
+    <script>
+      window.IMPERSONATE_LOGIN_ID = {{{IMPERSONATE_LOGIN_ID}}};
+      window.PROJECT_TYPES = {{{PROJECT_TYPES}}};
+    </script>
+    <div id="app"></div><script src="/app/spiderman.js"></script>
+  </body>
+</html>

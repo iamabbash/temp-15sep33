@@ -1,0 +1,45 @@
+<xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display: none">
+
+
+  <block type="color">
+    <field name="NAME">#ff0000</field>
+    <field name="NAME">0</field>
+    <field name="NAME">0</field>
+    <field name="NAME">0</field>
+  </block>
+
+  <block type="note">
+    <field name="note">OPTIONNAME</field>
+  </block>
+
+
+<!--
+  <block type="mood">
+    <field name="NAME">1</field>
+    <statement name="lights">
+      <block type="speed">
+        <field name="speed">slow</field>
+        <next>
+          <block type="color">
+            <field name="NAME">#ff0000</field>
+            <field name="NAME">0</field>
+            <field name="NAME">0</field>
+            <field name="NAME">0</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="music">
+      <block type="speed">
+        <field name="speed">slow</field>
+        <next>
+          <block type="note">
+            <field name="note">OPTIONNAME</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+-->
+
+</xml>

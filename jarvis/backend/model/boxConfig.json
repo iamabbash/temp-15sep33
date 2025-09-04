@@ -1,0 +1,12 @@
+{
+    "boxAppSettings": {
+        "clientID": "es1a1oypeml6u4ybkwpk6vclg380otbu",
+        "clientSecret": "mZdulcXW3tbnmUOX1M7Aox8eo2Gjodp6",
+        "appAuth": {
+            "publicKeyID": "tgg71wvg",
+            "privateKey": "-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFHDBOBgkqhkiG9w0BBQ0wQTApBgkqhkiG9w0BBQwwHAQI8Bverq1j2U4CAggA\nMAwGCCqGSIb3DQIJBQAwFAYIKoZIhvcNAwcECBv/2CH9Y+JoBIIEyF/Scv3cl8qm\nNsJXbb8ZgtEJU60sdrG3bxF3uQN88jOAfGH56DORNNNfe0tHmLlJk7wkf0qr5I82\nUzCrZtim7jMGaNxgVJnZpp0iSGCyd5h+PPjYqccfhdm/jAT5QRZb2oA6i72HZiJH\nLPgmUpCMfSSwBlbxzH5CmiSZDgoJ3vo37ddAY1es7CH8Oygc/5NXk4LFfSAZCWbC\nwcHujMVt0+guEvijXXcQf/l9IQPlzANULlClaosewWyXPx4YDrlhcNsdGXtQPZO3\nzoja7tvP9OxCbdx37aqIOjOUFcuz+Y2x0HILuFhj0sOGObu+MSUxxrlD88q+fvts\ngzWILDVYv68FnUbwqeQcvIgTcyXDeSaMcBKSgCc13GX3OXoKBLVYEN5OHl1FX7Ve\nGJn5D12CIOSn1D2DXM9wUbX5c0n0jCW/R1IxfG9WyHukj1S58vUOK/kFjkWCOJHM\nTc7Ijb/OQEHK+UpLgnXPPTYAqbFTGJzTGQ1fU5kG/XbnRwwWfFIPqtrqsUwSPyeB\nJ4iULFKZmRpqSbavkqaJ5hcB1JMHWy5zvyAWti5uRyhtjwYknJUgynOWJND2eWmb\nX93cN0UtawiMw02Mu3JDiSQVhtJ4XzMQThY7w8nNVOH/RAF9BWtojxfH7w4VPAMq\nXUurqoZxQckyfBmSlrAv0kyuoVHcTh5sFsKQtMM7/Ih3RhUeHHjyX276Y2vRPrLx\nwRJvLwNi+m0G10Y1GcsrXgHevhR/FtdytzwTrBV96RqjUtgCjKXMF0uiOdPT2aRO\nME3mwt5U8P28xoImm58xFPKOd/biKZhIF+sT38/g7DQB+hDnWfrnH1ii85LNPOtV\nXdomkfwc9fAs2TTHKRatvH6GsoaYvJKnmboFFqnR3+xf63RDY26YQq1peeT9tenj\npyVbNbnVx2eTBrrfDd75SAL4ZYn5DpQSJGKyNXUD0c1bkAWg2vIay20vTPyq3DzP\nOlFSfCLvjsBVjq2cV1gfnixyjqssHIXwRaZr1Zz+hlEWjl/62EJXkNs/AVGNVJpj\nfR95wQBVDmL8tQN+VQGQ6ivP6BX57vqlf28kLbAdHLg4krtDL9/tcvmYPKbMJso5\nqoaGqdAqW3eaIcXuJNjaHDdwjZMgRzKyocy893+VZve3X5wfSOZF3xOZazGZRVzX\ndmCgdo6uzHa2SRYaB+aqDFXsxMXGU3T9xsshFxyyt6enSdsvIEQtbQnj3VVN0YIe\nil3pUR8RjujkJEHjYHva63c2XtZiEmCbwLhd6dAfrXSbXVvG+g6Jx0Z18I9XwcVo\n+R6irAQe9gNU1PmCI+Q7ZT2+4xZ6G5qw1cUTlCa8zUvgmVHK5mFGd7jE7WfbCp3J\naxGOH/u4GE9u9qaSYroXF64kltEv1i2y3queYfgwtGfbyt+YCbF1tSSUgZQFDli+\nKEXzDuFq2hefb0NawkD+FiYbjyCPLIvORbwc+iCtCHTmfg4Pc/5k9S42UG+psKac\nZUGMxCoBICHhw1y1FgxWcgA8VEHqNKFV97gCFTK99ELbD7AvkSroai0z5Br9idTJ\ntBN2j3LIalouP5psia75lPIak9w2G2ooZdR4jGfY16NNpuXPMok05N8Eyv2Ba5Ui\nM9hflEibFDoCjOeYFRxmWw==\n-----END ENCRYPTED PRIVATE KEY-----\n",
+            "passphrase": "63929ea5a2a6f509e02c5186c96cb88b"
+        }
+    },
+    "enterpriseID": "1120787472"
+}

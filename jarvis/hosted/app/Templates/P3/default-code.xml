@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <block type="p3_main" deletable="false" movable="false" x="0" y="0">
+  </block>
+  <block type="p3_strike" deletable="false" movable="false" x="375" y="0">
+  </block>
+  <block type="p3_spare" deletable="false" movable="false" x="750" y="0">
+  </block>
+  <block type="p3_partial" deletable="false" movable="false" x="1125" y="0">
+  </block>
+</xml>

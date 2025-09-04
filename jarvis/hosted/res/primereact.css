@@ -1,0 +1,563 @@
+/* Primereact Custom CSS */
+
+.p-datatable-header {
+	background: #FFFFFF !important;
+	color: #343a40;
+	border: none !important;
+}
+
+/* .p-datatable>.p-datatable-wrapper {
+	overflow-x: hidden !important;
+} */
+
+.p-datatable-thead>tr>th {
+	background: #F2F5F9 !important;
+}
+
+.p-datatable-tbody>tr>td {
+	white-space: pre-line;
+}
+
+.p-datatable-reporting th {
+	padding: 0.5rem !important;
+}
+
+.p-badge {
+	padding: 3px !important;
+	height: 28px !important;
+	text-transform: uppercase;
+	width: 85px;
+	border-radius: 4px !important;
+	display: flex !important;
+	justify-content: center !important;
+	align-items: center !important;
+}
+
+.p-badge.p-badge-info {
+	background-color: #D6D8DB !important;
+	color: #383D41 !important;
+}
+
+.p-badge.p-badge-success {
+	background-color: #C3E6CB !important;
+	color: #155724 !important
+}
+
+.p-badge.p-badge-danger {
+	background-color: #ffb1b1 !important;
+	color: #EF4444 !important
+}
+
+.p-datatable {
+	width: calc(100% - 40px);
+	padding: 20px;
+	background-color: var(--white-color);
+	box-shadow: 0 4px 8px var(--shadow-color);
+	border-radius: 4px;
+	border: 1px solid #ddd;
+}
+
+.p-datatable-header {
+	padding: 0 0 1rem 0 !important;
+}
+
+.p-sortable-column-icon {
+	margin-left: 0.5rem !important;
+}
+
+.p-datatable-emptymessage td {
+	text-align: center !important;
+}
+
+.p-paginator {
+	justify-content: flex-end !important;
+	padding: 5px !important;
+}
+
+.p-paginator .p-paginator-current {
+	font-size: 14px !important;
+	margin: 0.143rem;
+	padding: 0 0.5rem;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page {
+	min-width: 2.5rem !important;
+	height: 2.5rem !important;
+}
+
+.p-paginator .p-dropdown {
+	height: 2.5rem !important;
+}
+
+.p-paginator .p-dropdown .p-dropdown-label {
+	line-height: 1.3 !important;
+}
+
+.p-datatable-scrollable-table>.p-datatable-thead {
+	z-index: 1 !important;
+}
+
+.p-checkbox .p-checkbox-box .p-highlight {
+	border-color: var(--base-color) !important;
+	background: var(--base-color) !important;
+}
+
+.p-checkbox .p-checkbox-box.p-highlight {
+	border-color: var(--base-color) !important;
+	background: var(--base-color) !important;
+}
+
+.p-inputtext {
+	font-size: 14px !important;
+	padding: 10px !important;
+}
+
+.p-input-icon-left>.p-inputtext {
+	padding-left: 2.5rem !important;
+}
+
+.p-multiselect-panel .p-multiselect-header {
+	padding: 10px !important;
+}
+
+.p-multiselect-panel .p-multiselect-items .p-multiselect-item {
+	padding: 10px !important;
+	font-size: 14px !important;
+}
+
+.p-multiselect .p-multiselect-label {
+	padding: 10px !important;
+	font-size: 14px !important;
+}
+
+.p-dropdown-item {
+	font-size: 14px !important;
+}
+
+.p-datatable .p-datatable-thead>tr>th {
+	font-size: 14px !important;
+}
+
+.p-datatable.p-datatable-sm .p-datatable-thead>tr>th {
+	padding: 0.5rem 1rem !important;
+}
+
+.p-datatable .p-datatable-tbody>tr>td {
+	padding: 0.5rem 1rem !important;
+	font-size: 14px !important;
+}
+
+.p-datatable-student-program-share {
+	box-shadow: none !important;
+	padding: 0;
+}
+
+.p-datatable .p-datatable-tfoot>tr>td {
+	font-weight: normal !important;
+}
+
+.p-inputswitch {
+	display: flex !important;
+}
+
+.p-dialog-header {
+	padding: 1rem 1.5rem !important;
+}
+
+.p-dialog-content {
+	padding: 0 1.5rem 1rem 1.5rem !important;
+}
+
+.p-breadcrumb {
+	padding: 0.75rem !important;
+	font-size: 14px !important;
+	margin-bottom: 10px;
+	box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.p-menuitem-separator {
+	margin: 0 0.5rem 0 0.5rem !important;
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+	background: #f86868 !important;
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+	background-color: var(--base-color) !important;
+}
+
+.calendar-background .p-calendar .p-input-icon {
+	background-color: #EFF4FB !important;
+	border: none !important;
+}
+
+.p-datepicker table td>span.p-highlight {
+	background-color: #d0d7fb !important;
+}
+
+.p-datepicker table td>span {
+	width: 25px !important;
+	height: 25px !important;
+}
+
+.p-sidebar {
+	background-color: var(--tile-color) !important;
+	width: 250px !important;
+}
+
+.p-sidebar-close {
+	color: var(--white-color) !important;
+}
+
+.p-sidebar-close:hover {
+	color: var(--black-color) !important;
+}
+
+.p-sidebar .p-sidebar-header {
+	padding: 0px !important;
+}
+
+.p-button {
+	font-size: 14px !important;
+	padding: 10px !important;
+}
+
+.file-list-header-skeleton>.p-skeleton,
+.file-item-skeleton>.p-skeleton {
+	margin-right: 10px;
+	margin-top: 30px;
+}
+
+.p-scrollpanel .p-scrollpanel-bar {
+	background: var(--base-color) !important;
+}
+
+/* Custom FileUpload styling */
+.custom-fileupload .p-fileupload-files {
+	max-height: 90%;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.p-fileupload-buttonbar {
+	padding: 0.25rem !important;
+}
+
+.custom-fileupload .p-fileupload-content {
+	max-height: 110px;
+	overflow-y: auto;
+}
+
+.p-scrollpanel-content {
+	padding: 0 !important;
+}
+
+.p-picklist .p-picklist-header {
+	padding: 0.5rem !important;
+}
+
+.p-picklist .p-picklist-filter-container {
+	padding: 0.5rem !important;
+}
+
+.p-picklist .p-picklist-list {
+	height: 250px !important;
+	padding: 0 !important;
+}
+
+.p-picklist .p-picklist-list .p-picklist-item {
+	padding: 0.25rem 0.5rem !important;
+}
+
+.column-center .p-column-header-content {
+	justify-content: center !important;
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+	margin: 0;
+	padding: 0.75rem 1.25rem;
+	border: 0 none;
+	color: #495057;
+	background: transparent;
+	transition: box-shadow 0.2s;
+	border-radius: 0;
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover {
+	background: #e9ecef !important;
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+	color: #4338ca !important;
+	background: #eef2ff !important;
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-empty-message {
+	padding: 0.75rem 1.25rem;
+	color: #495057;
+	background: transparent;
+}
+
+.p-datepicker .p-datepicker-header {
+	padding: 0.5rem;
+	color: #495057;
+	background: #ffffff;
+}
+
+.p-datepicker-title {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.p-multiselect-item .p-checkbox {
+	margin-right: 0.5rem;
+}
+
+.p-datepicker-calendar td {
+	padding: 0.5rem;
+	text-align: center;
+}
+
+.p-input-icon-left>i {
+	position: absolute;
+	top: 50%;
+	margin-top: -0.5rem;
+	margin-left: 0.5rem;
+	color: #6c757d;
+}
+
+/* PrimeReact PickList button */
+.p-picklist-buttons .p-button {
+	padding: 0.4rem 0.6rem;
+	margin: 0.2rem 01rem;
+}
+
+/* PrimeReact MultiSelect Panel */
+.p-multiselect-panel .p-multiselect-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.5rem;
+	gap: 0.5rem;
+}
+
+.p-multiselect-panel .p-multiselect-header .p-checkbox {
+	flex-shrink: 0;
+}
+
+.p-multiselect-panel .p-multiselect-filter-container {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	position: relative;
+}
+
+.p-multiselect-panel .p-multiselect-filter-container input {
+	width: 100%;
+	padding-right: 2rem;
+}
+
+.p-multiselect-panel .p-multiselect-filter-icon {
+	position: absolute;
+	right: 0.75rem;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.p-multiselect-panel .p-multiselect-close {
+	flex-shrink: 0;
+}
+
+.p-multiselect .p-multiselect-token {
+	gap: 0.25rem;
+	border: 1px solid #d0d7e2;
+	border-radius: 20px;
+	padding: 0.25rem 0.5rem;
+	margin-left: 2px !important;
+}
+
+.p-multiselect-empty-message {
+	padding: 10px !important;
+}
+
+.p-toast .p-toast-message {
+	margin-bottom: 1rem;
+}
+
+/* Toast Container */
+.p-toast {
+	max-width: 400px !important;
+	min-width: 320px !important;
+	top: 20px !important;
+	right: 20px !important;
+	z-index: 9999 !important;
+}
+
+/* Common Toast Box */
+.p-toast-message {
+	display: flex !important;
+	align-items: center !important;
+	padding: 16px 20px !important;
+	border-radius: 8px !important;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+	position: relative !important;
+	border-left: 6px solid currentColor !important;
+}
+
+/* Toast Content */
+.p-toast-message-content {
+	display: flex !important;
+	align-items: center !important;
+	gap: 12px !important;
+	flex-grow: 1;
+}
+
+/* Toast Icon */
+.p-toast-icon {
+	font-size: 1.8rem !important;
+	flex-shrink: 0;
+}
+
+/* Summary Text */
+.p-toast-summary {
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	margin: 0;
+}
+
+/* Detail Text */
+.p-toast-detail {
+	font-size: 14px !important;
+	margin: 2px 0 0 0;
+	word-wrap: break-word !important;
+	max-width: 85%;
+}
+
+/* Close Icon */
+.p-toast-icon-close {
+	font-size: 1.2rem !important;
+	position: absolute !important;
+	top: 12px !important;
+	right: 14px !important;
+	cursor: pointer !important;
+}
+
+/* Success */
+.p-toast-message-success {
+	background-color: #dff6e0 !important;
+	color: #2e7d32 !important;
+	border-left-color: #2e7d32 !important;
+}
+
+.p-toast-message-success .p-toast-summary,
+.p-toast-message-success .p-toast-detail,
+.p-toast-message-success .p-toast-icon-close {
+	color: #2e7d32 !important;
+}
+
+/* Warning */
+.p-toast-message-warn {
+	background-color: #fff4e5 !important;
+	color: #c77700 !important;
+	border-left-color: #c77700 !important;
+}
+
+.p-toast-message-warn .p-toast-summary,
+.p-toast-message-warn .p-toast-detail,
+.p-toast-message-warn .p-toast-icon-close {
+	color: #c77700 !important;
+}
+
+/* Error */
+.p-toast-message-error {
+	background-color: #fdecea !important;
+	color: #d32f2f !important;
+	border-left-color: #d32f2f !important;
+}
+
+.p-toast-message-error .p-toast-summary,
+.p-toast-message-error .p-toast-detail,
+.p-toast-message-error .p-toast-icon-close {
+	color: #d32f2f !important;
+}
+
+/* Info */
+.p-toast-message-info {
+	background-color: #e8f4fd !important;
+	color: #0277bd !important;
+	border-left-color: #0277bd !important;
+}
+
+.p-toast-message-info .p-toast-summary,
+.p-toast-message-info .p-toast-detail,
+.p-toast-message-info .p-toast-icon-close {
+	color: #0277bd !important;
+}
+
+.p-accordion .p-accordion-content {
+	padding: 1.25rem !important;
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link {
+	padding: 1.25rem !important;
+	border: 1px solid #dee2e6 !important;
+	color: #6c757d !important;
+	background: #f8f9fa !important;
+	font-weight: 700 !important;
+	border-radius: 6px !important;
+	transition: box-shadow 0.2s !important;
+}
+
+.p-accordion .p-accordion-header .p-accordion-header-link .p-accordion-toggle-icon {
+	margin-right: 0.5rem !important;
+}
+
+/* Outer overlay box */
+.p-column-filter-overlay {
+	border-radius: 4px;
+	box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.1);
+	padding: 0;
+	background-color: #ffffff;
+	min-width: 160px;
+	z-index: 1001;
+	transform-origin: center bottom;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Individual filter items */
+.p-column-filter-row-item {
+	padding: 8px 14px;
+	font-size: 14px;
+	color: #212529;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+/* Hover state for items */
+.p-column-filter-row-item:hover {
+	background-color: #f5f5f5;
+}
+
+/* Highlighted/selected filter item */
+.p-column-filter-row-item.p-highlight {
+	background-color: #e6f2ff;
+	color: #000;
+}
+
+/* separator between options and "No Filter" */
+.p-column-filter-separator {
+	height: 1px;
+	background-color: #e0e0e0;
+	margin: 4px 0;
+}
+
+.p-column-filter-overlay .p-column-filter-row-items .p-column-filter-row-item.p-highlight {
+	color: #4338CA;
+	background: #EEF2FF;
+}
+
+.p-column-filter-row .p-column-filter-menu-button,
+.p-column-filter-row .p-column-filter-clear-button {
+	margin-left: 0.5rem;
+}

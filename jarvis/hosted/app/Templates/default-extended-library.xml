@@ -1,0 +1,3583 @@
+<?xml version="1.0"?>
+<xml>
+  <!-- extra info for the editor / not needed by compiler
+    -->
+  <meta>
+    <handler name="PLANT_MOISTURE_INDICATOR" icon="droplet"/>
+    <handler name="PLANT_LIGHT_INDICATOR" icon="sunshine"/>
+    <handler name="PLANT_DRY_SYMBOL" icon="droplet"/>
+    <handler name="PLANT_DAMP_SYMBOL" icon="droplet"/>
+    <handler name="PLANT_WET_SYMBOL" icon="droplet"/>
+    <handler name="PLANT_DARK_SYMBOL" icon="sunshine"/>
+    <handler name="PLANT_BRIGHT_SYMBOL" icon="sunshine"/>
+  </meta>
+  <block type="func-def">
+    <mutation num_arguments="5"/>
+    <field name="name">SIMPLE_KEYBOARD_V2</field>
+    <field name="arg0">localSound</field>
+    <field name="arg1">localKey</field>
+    <field name="arg2">localScale</field>
+    <field name="arg3">localOctave</field>
+    <field name="arg4">localKeyboardType</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">localKeyboard</field>
+        <value name="value">
+          <block type="TONES:NEW_KEYBOARD">
+            <value name="0">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="get">
+                <field name="name">localSound</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="TONES:SET_KEY_VALUE">
+            <value name="0">
+              <block type="get">
+                <field name="name">localKeyboard</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="integer">
+                <field name="value">0</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="get">
+                <field name="name">localScale</field>
+              </block>
+            </value>
+            <next>
+              <block type="TONES:SET_KEY_VALUE">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">localKeyboard</field>
+                  </block>
+                </value>
+                <value name="1">
+                  <block type="integer">
+                    <field name="value">1</field>
+                  </block>
+                </value>
+                <value name="2">
+                  <block type="get">
+                    <field name="name">localKey</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="TONES:SET_KEY_VALUE">
+                    <value name="0">
+                      <block type="get">
+                        <field name="name">localKeyboard</field>
+                      </block>
+                    </value>
+                    <value name="1">
+                      <block type="integer">
+                        <field name="value">2</field>
+                      </block>
+                    </value>
+                    <value name="2">
+                      <block type="get">
+                        <field name="name">localOctave</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="TONES:SET_KEY_VALUE">
+                        <value name="0">
+                          <block type="get">
+                            <field name="name">localKeyboard</field>
+                          </block>
+                        </value>
+                        <value name="1">
+                          <block type="integer">
+                            <field name="value">3</field>
+                          </block>
+                        </value>
+                        <value name="2">
+                          <block type="get">
+                            <field name="name">localKeyboardType</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="return-value">
+                            <value name="value">
+                              <block type="get">
+                                <field name="name">localKeyboard</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="1"/>
+    <field name="name">PRESET_INSTRUMENT_V2</field>
+    <field name="arg0">INSTRUMENT_CHOICE</field>
+    <statement name="body">
+      <block type="switch">
+        <value name="value">
+          <block type="get">
+            <field name="name">instrument_choice</field>
+          </block>
+        </value>
+        <statement name="cases">
+          <block type="switch-case">
+            <value name="value">
+              <block type="integer">
+                <field name="value">0</field>
+              </block>
+            </value>
+            <statement name="body">
+              <block type="return-value">
+                <value name="value">
+                  <block type="TONES:NEW_ENVELOPE">
+                    <value name="0">
+                      <block type="TONES:NEW_OSC">
+                        <value name="0">
+                          <block type="TONES:WAVE_TYPE">
+                            <field name="value">0</field>
+                          </block>
+                        </value>
+                        <value name="1">
+                          <block type="integer">
+                            <field name="value">880</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="1">
+                      <block type="integer">
+                        <field name="value">100</field>
+                      </block>
+                    </value>
+                    <value name="2">
+                      <block type="integer">
+                        <field name="value">10</field>
+                      </block>
+                    </value>
+                    <value name="3">
+                      <block type="integer">
+                        <field name="value">200</field>
+                      </block>
+                    </value>
+                    <value name="4">
+                      <block type="integer">
+                        <field name="value">300</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="switch-case">
+                <value name="value">
+                  <block type="integer">
+                    <field name="value">1</field>
+                  </block>
+                </value>
+                <statement name="body">
+                  <block type="return-value">
+                    <value name="value">
+                      <block type="TONES:NEW_ENVELOPE">
+                        <value name="0">
+                          <block type="TONES:NEW_FILTER">
+                            <value name="0">
+                              <block type="TONES:NEW_MIXER">
+                                <value name="0">
+                                  <block type="TONES:NEW_OSC">
+                                    <value name="0">
+                                      <block type="TONES:WAVE_TYPE">
+                                        <field name="value">1</field>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="integer">
+                                        <field name="value">880</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="1">
+                                  <block type="TONES:NEW_MIXER">
+                                    <value name="0">
+                                      <block type="TONES:NEW_OSC">
+                                        <value name="0">
+                                          <block type="TONES:WAVE_TYPE">
+                                            <field name="value">3</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">220</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="TONES:NEW_OSC">
+                                        <value name="0">
+                                          <block type="TONES:WAVE_TYPE">
+                                            <field name="value">3</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">443</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="2">
+                                      <block type="integer">
+                                        <field name="value">100</field>
+                                      </block>
+                                    </value>
+                                    <value name="3">
+                                      <block type="integer">
+                                        <field name="value">100</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="2">
+                                  <block type="integer">
+                                    <field name="value">60</field>
+                                  </block>
+                                </value>
+                                <value name="3">
+                                  <block type="integer">
+                                    <field name="value">100</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="1">
+                              <block type="integer">
+                                <field name="value">6000</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="1">
+                          <block type="integer">
+                            <field name="value">40</field>
+                          </block>
+                        </value>
+                        <value name="2">
+                          <block type="integer">
+                            <field name="value">10</field>
+                          </block>
+                        </value>
+                        <value name="3">
+                          <block type="integer">
+                            <field name="value">160</field>
+                          </block>
+                        </value>
+                        <value name="4">
+                          <block type="integer">
+                            <field name="value">200</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="switch-case">
+                    <value name="value">
+                      <block type="integer">
+                        <field name="value">2</field>
+                      </block>
+                    </value>
+                    <statement name="body">
+                      <block type="return-value">
+                        <value name="value">
+                          <block type="TONES:NEW_ENVELOPE">
+                            <value name="0">
+                              <block type="TONES:NEW_FILTER">
+                                <value name="0">
+                                  <block type="TONES:NEW_MIXER">
+                                    <value name="0">
+                                      <block type="TONES:NEW_OSC">
+                                        <value name="0">
+                                          <block type="TONES:WAVE_TYPE">
+                                            <field name="value">0</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">880</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="TONES:NEW_OSC">
+                                        <value name="0">
+                                          <block type="TONES:WAVE_TYPE">
+                                            <field name="value">1</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">880</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="2">
+                                      <block type="integer">
+                                        <field name="value">70</field>
+                                      </block>
+                                    </value>
+                                    <value name="3">
+                                      <block type="integer">
+                                        <field name="value">90</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="1">
+                                  <block type="integer">
+                                    <field name="value">1800</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="1">
+                              <block type="integer">
+                                <field name="value">0</field>
+                              </block>
+                            </value>
+                            <value name="2">
+                              <block type="integer">
+                                <field name="value">20</field>
+                              </block>
+                            </value>
+                            <value name="3">
+                              <block type="integer">
+                                <field name="value">100</field>
+                              </block>
+                            </value>
+                            <value name="4">
+                              <block type="integer">
+                                <field name="value">50</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="switch-case">
+                        <value name="value">
+                          <block type="integer">
+                            <field name="value">3</field>
+                          </block>
+                        </value>
+                        <statement name="body">
+                          <block type="return-value">
+                            <value name="value">
+                              <block type="TONES:NEW_ENVELOPE">
+                                <value name="0">
+                                  <block type="TONES:NEW_FILTER">
+                                    <value name="0">
+                                      <block type="TONES:NEW_MIXER">
+                                        <value name="0">
+                                          <block type="TONES:NEW_OSC">
+                                            <value name="0">
+                                              <block type="TONES:WAVE_TYPE">
+                                                <field name="value">2</field>
+                                              </block>
+                                            </value>
+                                            <value name="1">
+                                              <block type="integer">
+                                                <field name="value">880</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="TONES:NEW_OSC">
+                                            <value name="0">
+                                              <block type="TONES:WAVE_TYPE">
+                                                <field name="value">3</field>
+                                              </block>
+                                            </value>
+                                            <value name="1">
+                                              <block type="integer">
+                                                <field name="value">440</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="2">
+                                          <block type="integer">
+                                            <field name="value">72</field>
+                                          </block>
+                                        </value>
+                                        <value name="3">
+                                          <block type="integer">
+                                            <field name="value">88</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="integer">
+                                        <field name="value">6600</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="1">
+                                  <block type="integer">
+                                    <field name="value">130</field>
+                                  </block>
+                                </value>
+                                <value name="2">
+                                  <block type="integer">
+                                    <field name="value">500</field>
+                                  </block>
+                                </value>
+                                <value name="3">
+                                  <block type="integer">
+                                    <field name="value">700</field>
+                                  </block>
+                                </value>
+                                <value name="4">
+                                  <block type="integer">
+                                    <field name="value">300</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="switch-case">
+                            <value name="value">
+                              <block type="integer">
+                                <field name="value">4</field>
+                              </block>
+                            </value>
+                            <statement name="body">
+                              <block type="return-value">
+                                <value name="value">
+                                  <block type="TONES:NEW_ENVELOPE">
+                                    <value name="0">
+                                      <block type="TONES:NEW_FILTER">
+                                        <value name="0">
+                                          <block type="TONES:NEW_MIXER">
+                                            <value name="0">
+                                              <block type="TONES:NEW_OSC">
+                                                <value name="0">
+                                                  <block type="TONES:WAVE_TYPE">
+                                                    <field name="value">0</field>
+                                                  </block>
+                                                </value>
+                                                <value name="1">
+                                                  <block type="integer">
+                                                    <field name="value">440</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <value name="1">
+                                              <block type="TONES:NEW_OSC">
+                                                <value name="0">
+                                                  <block type="TONES:WAVE_TYPE">
+                                                    <field name="value">1</field>
+                                                  </block>
+                                                </value>
+                                                <value name="1">
+                                                  <block type="integer">
+                                                    <field name="value">883</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <value name="2">
+                                              <block type="integer">
+                                                <field name="value">100</field>
+                                              </block>
+                                            </value>
+                                            <value name="3">
+                                              <block type="integer">
+                                                <field name="value">25</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">4500</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="integer">
+                                        <field name="value">130</field>
+                                      </block>
+                                    </value>
+                                    <value name="2">
+                                      <block type="integer">
+                                        <field name="value">500</field>
+                                      </block>
+                                    </value>
+                                    <value name="3">
+                                      <block type="integer">
+                                        <field name="value">700</field>
+                                      </block>
+                                    </value>
+                                    <value name="4">
+                                      <block type="integer">
+                                        <field name="value">300</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </statement>
+                            <next>
+                              <block type="switch-case">
+                                <value name="value">
+                                  <block type="integer">
+                                    <field name="value">5</field>
+                                  </block>
+                                </value>
+                                <statement name="body">
+                                  <block type="return-value">
+                                    <value name="value">
+                                      <block type="TONES:NEW_ENVELOPE">
+                                        <value name="0">
+                                          <block type="TONES:NEW_FILTER">
+                                            <value name="0">
+                                              <block type="TONES:NEW_MIXER">
+                                                <value name="0">
+                                                  <block type="TONES:NEW_OSC">
+                                                    <value name="0">
+                                                      <block type="TONES:WAVE_TYPE">
+                                                        <field name="value">0</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="1">
+                                                      <block type="integer">
+                                                        <field name="value">440</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <value name="1">
+                                                  <block type="TONES:NEW_OSC">
+                                                    <value name="0">
+                                                      <block type="TONES:WAVE_TYPE">
+                                                        <field name="value">3</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="1">
+                                                      <block type="integer">
+                                                        <field name="value">227</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <value name="2">
+                                                  <block type="integer">
+                                                    <field name="value">60</field>
+                                                  </block>
+                                                </value>
+                                                <value name="3">
+                                                  <block type="integer">
+                                                    <field name="value">100</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <value name="1">
+                                              <block type="integer">
+                                                <field name="value">7500</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">10</field>
+                                          </block>
+                                        </value>
+                                        <value name="2">
+                                          <block type="integer">
+                                            <field name="value">50</field>
+                                          </block>
+                                        </value>
+                                        <value name="3">
+                                          <block type="integer">
+                                            <field name="value">100</field>
+                                          </block>
+                                        </value>
+                                        <value name="4">
+                                          <block type="integer">
+                                            <field name="value">300</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="switch-case">
+                                    <value name="value">
+                                      <block type="integer">
+                                        <field name="value">6</field>
+                                      </block>
+                                    </value>
+                                    <statement name="body">
+                                      <block type="return-value">
+                                        <value name="value">
+                                          <block type="TONES:NEW_ENVELOPE">
+                                            <value name="0">
+                                              <block type="TONES:NEW_FILTER">
+                                                <value name="0">
+                                                  <block type="TONES:NEW_MIXER">
+                                                    <value name="0">
+                                                      <block type="TONES:NEW_OSC">
+                                                        <value name="0">
+                                                          <block type="TONES:WAVE_TYPE">
+                                                            <field name="value">2</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="1">
+                                                          <block type="integer">
+                                                            <field name="value">890</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <value name="1">
+                                                      <block type="TONES:NEW_OSC">
+                                                        <value name="0">
+                                                          <block type="TONES:WAVE_TYPE">
+                                                            <field name="value">1</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="1">
+                                                          <block type="integer">
+                                                            <field name="value">440</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <value name="2">
+                                                      <block type="integer">
+                                                        <field name="value">90</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="3">
+                                                      <block type="integer">
+                                                        <field name="value">80</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <value name="1">
+                                                  <block type="integer">
+                                                    <field name="value">7400</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <value name="1">
+                                              <block type="integer">
+                                                <field name="value">10</field>
+                                              </block>
+                                            </value>
+                                            <value name="2">
+                                              <block type="integer">
+                                                <field name="value">200</field>
+                                              </block>
+                                            </value>
+                                            <value name="3">
+                                              <block type="integer">
+                                                <field name="value">30</field>
+                                              </block>
+                                            </value>
+                                            <value name="4">
+                                              <block type="integer">
+                                                <field name="value">150</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="switch-case">
+                                        <value name="value">
+                                          <block type="integer">
+                                            <field name="value">7</field>
+                                          </block>
+                                        </value>
+                                        <statement name="body">
+                                          <block type="return-value">
+                                            <value name="value">
+                                              <block type="TONES:NEW_ENVELOPE">
+                                                <value name="0">
+                                                  <block type="TONES:NEW_FILTER">
+                                                    <value name="0">
+                                                      <block type="TONES:NEW_MIXER">
+                                                        <value name="0">
+                                                          <block type="TONES:NEW_OSC">
+                                                            <value name="0">
+                                                            <block type="TONES:WAVE_TYPE">
+                                                            <field name="value">1</field>
+                                                            </block>
+                                                            </value>
+                                                            <value name="1">
+                                                            <block type="integer">
+                                                            <field name="value">880</field>
+                                                            </block>
+                                                            </value>
+                                                          </block>
+                                                        </value>
+                                                        <value name="1">
+                                                          <block type="TONES:NEW_OSC">
+                                                            <value name="0">
+                                                            <block type="TONES:WAVE_TYPE">
+                                                            <field name="value">1</field>
+                                                            </block>
+                                                            </value>
+                                                            <value name="1">
+                                                            <block type="integer">
+                                                            <field name="value">440</field>
+                                                            </block>
+                                                            </value>
+                                                          </block>
+                                                        </value>
+                                                        <value name="2">
+                                                          <block type="integer">
+                                                            <field name="value">5</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="3">
+                                                          <block type="integer">
+                                                            <field name="value">30</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <value name="1">
+                                                      <block type="integer">
+                                                        <field name="value">2500</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <value name="1">
+                                                  <block type="integer">
+                                                    <field name="value">3</field>
+                                                  </block>
+                                                </value>
+                                                <value name="2">
+                                                  <block type="integer">
+                                                    <field name="value">10</field>
+                                                  </block>
+                                                </value>
+                                                <value name="3">
+                                                  <block type="integer">
+                                                    <field name="value">200</field>
+                                                  </block>
+                                                </value>
+                                                <value name="4">
+                                                  <block type="integer">
+                                                    <field name="value">900</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </statement>
+                                        <next>
+                                          <block type="switch-default">
+                                            <statement name="body">
+                                              <block type="return-value">
+                                                <value name="value">
+                                                  <block type="TONES:NEW_ENVELOPE">
+                                                    <value name="0">
+                                                      <block type="TONES:NEW_OSC">
+                                                        <value name="0">
+                                                          <block type="TONES:WAVE_TYPE">
+                                                            <field name="value">0</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="1">
+                                                          <block type="integer">
+                                                            <field name="value">880</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <value name="1">
+                                                      <block type="integer">
+                                                        <field name="value">100</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="2">
+                                                      <block type="integer">
+                                                        <field name="value">10</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="3">
+                                                      <block type="integer">
+                                                        <field name="value">200</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="4">
+                                                      <block type="integer">
+                                                        <field name="value">300</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </statement>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="sub-def">
+    <mutation num_arguments="5"/>
+    <field name="name">WRITE_TEXT_WRAP</field>
+    <field name="arg0">WRITE_TEXT_WRAP_ONTO</field>
+    <field name="arg1">WRITE_TEXT_WRAP_TEXT</field>
+    <field name="arg2">WRITE_TEXT_WRAP_X_Y</field>
+    <field name="arg3">WRITE_TEXT_WRAP_SIZE</field>
+    <field name="arg4">WRITE_TEXT_WRAP_COLOR</field>
+    <statement name="body">
+      <block type="DISPLAY:WRITE_TEXT_TO">
+        <value name="0">
+          <block type="get">
+            <field name="name">WRITE_TEXT_WRAP_ONTO</field>
+          </block>
+        </value>
+        <value name="1">
+          <block type="get">
+            <field name="name">WRITE_TEXT_WRAP_TEXT</field>
+          </block>
+        </value>
+        <value name="2">
+          <block type="get">
+            <field name="name">WRITE_TEXT_WRAP_X_Y</field>
+          </block>
+        </value>
+        <value name="3">
+          <block type="integer">
+            <field name="value">0</field>
+          </block>
+        </value>
+        <value name="4">
+          <block type="get">
+            <field name="name">WRITE_TEXT_WRAP_SIZE</field>
+          </block>
+        </value>
+        <value name="5">
+          <block type="get">
+            <field name="name">WRITE_TEXT_WRAP_COLOR</field>
+          </block>
+        </value>
+        <value name="6">
+          <block type="DISPLAY:RETURN_TRANSPARENT_COLOR"/>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="4"/>
+    <field name="name">NEW_WIDGET</field>
+    <field name="arg0">WIDGET_DISPLAY</field>
+    <field name="arg1">WIDGET_SIZE</field>
+    <field name="arg2">WIDGET_COLOR</field>
+    <field name="arg3">WIDGET_TYPE</field>
+    <statement name="body">
+      <block type="switch">
+        <value name="value">
+          <block type="get">
+            <field name="name">WIDGET_SIZE</field>
+          </block>
+        </value>
+        <statement name="cases">
+          <block type="switch-case">
+            <value name="value">
+              <block type="integer">
+                <field name="value">0</field>
+              </block>
+            </value>
+            <statement name="body">
+              <block type="set">
+                <field name="name">WIDGET_SIZE</field>
+                <value name="value">
+                  <block type="EXTENDED:TUPLE" inline="true">
+                    <value name="0">
+                      <block type="integer">
+                        <field name="value">5</field>
+                      </block>
+                    </value>
+                    <value name="1">
+                      <block type="integer">
+                        <field name="value">5</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="switch-case">
+                <value name="value">
+                  <block type="integer">
+                    <field name="value">1</field>
+                  </block>
+                </value>
+                <statement name="body">
+                  <block type="set">
+                    <field name="name">WIDGET_SIZE</field>
+                    <value name="value">
+                      <block type="EXTENDED:TUPLE" inline="true">
+                        <value name="0">
+                          <block type="integer">
+                            <field name="value">9</field>
+                          </block>
+                        </value>
+                        <value name="1">
+                          <block type="integer">
+                            <field name="value">9</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="switch-case">
+                    <value name="value">
+                      <block type="integer">
+                        <field name="value">2</field>
+                      </block>
+                    </value>
+                    <statement name="body">
+                      <block type="set">
+                        <field name="name">WIDGET_SIZE</field>
+                        <value name="value">
+                          <block type="EXTENDED:TUPLE" inline="true">
+                            <value name="0">
+                              <block type="integer">
+                                <field name="value">16</field>
+                              </block>
+                            </value>
+                            <value name="1">
+                              <block type="integer">
+                                <field name="value">16</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="switch-case">
+                        <value name="value">
+                          <block type="integer">
+                            <field name="value">3</field>
+                          </block>
+                        </value>
+                        <statement name="body">
+                          <block type="set">
+                            <field name="name">WIDGET_SIZE</field>
+                            <value name="value">
+                              <block type="EXTENDED:TUPLE" inline="true">
+                                <value name="0">
+                                  <block type="integer">
+                                    <field name="value">21</field>
+                                  </block>
+                                </value>
+                                <value name="1">
+                                  <block type="integer">
+                                    <field name="value">21</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="switch-case">
+                            <value name="value">
+                              <block type="integer">
+                                <field name="value">4</field>
+                              </block>
+                            </value>
+                            <statement name="body">
+                              <block type="set">
+                                <field name="name">WIDGET_SIZE</field>
+                                <value name="value">
+                                  <block type="EXTENDED:TUPLE" inline="true">
+                                    <value name="0">
+                                      <block type="integer">
+                                        <field name="value">29</field>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="integer">
+                                        <field name="value">29</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </statement>
+                            <next>
+                              <block type="switch-default">
+                                <statement name="body">
+                                  <block type="set">
+                                    <field name="name">WIDGET_SIZE</field>
+                                    <value name="value">
+                                      <block type="EXTENDED:TUPLE" inline="true">
+                                        <value name="0">
+                                          <block type="integer">
+                                            <field name="value">29</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">29</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </statement>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <next>
+          <block type="return-value">
+            <value name="value">
+              <block type="DISPLAY:NEW_BRUSH">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">WIDGET_DISPLAY</field>
+                  </block>
+                </value>
+                <value name="1">
+                  <block type="get">
+                    <field name="name">WIDGET_SIZE</field>
+                  </block>
+                </value>
+                <value name="2">
+                  <block type="get">
+                    <field name="name">WIDGET_COLOR</field>
+                  </block>
+                </value>
+                <value name="3">
+                  <block type="get">
+                    <field name="name">WIDGET_TYPE</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="3"/>
+    <field name="name">NEW_ERASER_WRAP</field>
+    <field name="arg0">ERASER_WRAP_DISPLAY</field>
+    <field name="arg1">ERASER_WRAP_SIZE</field>
+    <field name="arg2">ERASER_WRAP_COLOR</field>
+    <statement name="body">
+      <block type="switch">
+        <value name="value">
+          <block type="get">
+            <field name="name">ERASER_WRAP_SIZE</field>
+          </block>
+        </value>
+        <statement name="cases">
+          <block type="switch-case">
+            <value name="value">
+              <block type="integer">
+                <field name="value">0</field>
+              </block>
+            </value>
+            <statement name="body">
+              <block type="return-value">
+                <value name="value">
+                  <block type="DISPLAY:NEW_BRUSH">
+                    <value name="0">
+                      <block type="get">
+                        <field name="name">ERASER_WRAP_DISPLAY</field>
+                      </block>
+                    </value>
+                    <value name="1">
+                      <block type="EXTENDED:TUPLE" inline="true">
+                        <value name="0">
+                          <block type="integer">
+                            <field name="value">1</field>
+                          </block>
+                        </value>
+                        <value name="1">
+                          <block type="integer">
+                            <field name="value">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="2">
+                      <block type="get">
+                        <field name="name">ERASER_WRAP_COLOR</field>
+                      </block>
+                    </value>
+                    <value name="3">
+                      <block type="integer">
+                        <field name="value">2</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="switch-case">
+                <value name="value">
+                  <block type="integer">
+                    <field name="value">1</field>
+                  </block>
+                </value>
+                <statement name="body">
+                  <block type="return-value">
+                    <value name="value">
+                      <block type="DISPLAY:NEW_BRUSH">
+                        <value name="0">
+                          <block type="get">
+                            <field name="name">ERASER_WRAP_DISPLAY</field>
+                          </block>
+                        </value>
+                        <value name="1">
+                          <block type="EXTENDED:TUPLE" inline="true">
+                            <value name="0">
+                              <block type="integer">
+                                <field name="value">5</field>
+                              </block>
+                            </value>
+                            <value name="1">
+                              <block type="integer">
+                                <field name="value">5</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="2">
+                          <block type="get">
+                            <field name="name">ERASER_WRAP_COLOR</field>
+                          </block>
+                        </value>
+                        <value name="3">
+                          <block type="integer">
+                            <field name="value">2</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="switch-case">
+                    <value name="value">
+                      <block type="integer">
+                        <field name="value">2</field>
+                      </block>
+                    </value>
+                    <statement name="body">
+                      <block type="return-value">
+                        <value name="value">
+                          <block type="DISPLAY:NEW_BRUSH">
+                            <value name="0">
+                              <block type="get">
+                                <field name="name">ERASER_WRAP_DISPLAY</field>
+                              </block>
+                            </value>
+                            <value name="1">
+                              <block type="EXTENDED:TUPLE" inline="true">
+                                <value name="0">
+                                  <block type="integer">
+                                    <field name="value">12</field>
+                                  </block>
+                                </value>
+                                <value name="1">
+                                  <block type="integer">
+                                    <field name="value">12</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="2">
+                              <block type="get">
+                                <field name="name">ERASER_WRAP_COLOR</field>
+                              </block>
+                            </value>
+                            <value name="3">
+                              <block type="integer">
+                                <field name="value">2</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="switch-case">
+                        <value name="value">
+                          <block type="integer">
+                            <field name="value">3</field>
+                          </block>
+                        </value>
+                        <statement name="body">
+                          <block type="return-value">
+                            <value name="value">
+                              <block type="DISPLAY:NEW_BRUSH">
+                                <value name="0">
+                                  <block type="get">
+                                    <field name="name">ERASER_WRAP_DISPLAY</field>
+                                  </block>
+                                </value>
+                                <value name="1">
+                                  <block type="EXTENDED:TUPLE" inline="true">
+                                    <value name="0">
+                                      <block type="integer">
+                                        <field name="value">17</field>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="integer">
+                                        <field name="value">17</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="2">
+                                  <block type="get">
+                                    <field name="name">ERASER_WRAP_COLOR</field>
+                                  </block>
+                                </value>
+                                <value name="3">
+                                  <block type="integer">
+                                    <field name="value">2</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="switch-default">
+                            <statement name="body">
+                              <block type="return-value">
+                                <value name="value">
+                                  <block type="DISPLAY:NEW_BRUSH">
+                                    <value name="0">
+                                      <block type="get">
+                                        <field name="name">ERASER_WRAP_DISPLAY</field>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="EXTENDED:TUPLE" inline="true">
+                                        <value name="0">
+                                          <block type="integer">
+                                            <field name="value">25</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="integer">
+                                            <field name="value">25</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="2">
+                                      <block type="get">
+                                        <field name="name">ERASER_WRAP_COLOR</field>
+                                      </block>
+                                    </value>
+                                    <value name="3">
+                                      <block type="integer">
+                                        <field name="value">2</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="3"/>
+    <field name="name">SCREEN_MAP</field>
+    <field name="arg0">DISPLAY1</field>
+    <field name="arg1">X_VALUE</field>
+    <field name="arg2">Y_VALUE</field>
+    <statement name="body">
+      <block type="return-value">
+        <value name="value">
+          <block type="EXTENDED:TUPLE">
+            <value name="0">
+              <block type="DISPLAY:MAP_TO_DISPLAY">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">DISPLAY1</field>
+                  </block>
+                </value>
+                <value name="1">
+                  <block type="get">
+                    <field name="name">X_VALUE</field>
+                  </block>
+                </value>
+                <value name="2">
+                  <block type="integer">
+                    <field name="value">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="1">
+              <block type="DISPLAY:MAP_TO_DISPLAY">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">DISPLAY1</field>
+                  </block>
+                </value>
+                <value name="1">
+                  <block type="get">
+                    <field name="name">Y_VALUE</field>
+                  </block>
+                </value>
+                <value name="2">
+                  <block type="integer">
+                    <field name="value">1</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="1">
+    </mutation>
+    <field name="name">percentageRead</field>
+    <field name="arg0">pinNum</field>
+    <statement name="body">
+      <block type="return-value">
+        <value name="value">
+          <block type="BUILTIN:MIN">
+            <value name="0">
+              <block type="arithmetic">
+                <field name="op">3</field>
+                <value name="first">
+                  <block type="BUILTIN:ANALOG_READ">
+                    <value name="0">
+                      <block type="get">
+                        <field name="name">pinNum</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="integer">
+                    <field name="value">10</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="1">
+              <block type="integer">
+                <field name="value">100</field>
+              </block>
+            </value>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def" inline="true">
+    <mutation num_arguments="1"/>
+    <field name="name">NEGATE</field>
+    <field name="arg0">value</field>
+    <statement name="body">
+      <block type="return-value">
+        <value name="value">
+          <block type="arithmetic">
+            <field name="op">2</field>
+            <value name="first">
+              <block type="get">
+                <field name="name">value</field>
+              </block>
+            </value>
+            <value name="second">
+              <block type="integer">
+                <field name="value">-1</field>
+              </block>
+            </value>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="global-variable">
+    <field name="name">last_push</field>
+  </block>
+  <block type="sub-def">
+    <mutation num_arguments="0">
+    </mutation>
+    <field name="name">RESET_REMOTE</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">last_push</field>
+        <value name="value">
+          <block type="integer">
+            <field name="value">17</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="0">
+    </mutation>
+    <field name="name">CHECK_REMOTE</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">ir</field>
+        <value name="value">
+          <block type="IR_REMOTE:READ_REMOTE">
+            <value name="0">
+              <block type="digital-pin">
+                <field name="value">2</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="if">
+            <value name="condition">
+              <block type="equality">
+                <field name="op">1</field>
+                <value name="first">
+                  <block type="get">
+                    <field name="name">ir</field>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="integer">
+                    <field name="value">17</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="then">
+              <block type="set">
+                <field name="name">last_push</field>
+                <value name="value">
+                  <block type="get">
+                    <field name="name">ir</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="return-value">
+                <value name="value">
+                  <block type="get">
+                    <field name="name">last_push</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="1"></mutation>
+    <field name="name">CHECK_REMOTE_V2</field>
+    <field name="arg0">PIN_</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">ir</field>
+        <value name="value">
+          <block type="IR_REMOTE:READ_REMOTE">
+            <value name="0">
+              <block type="get">
+                <field name="name">PIN_</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="if">
+            <value name="condition">
+              <block type="equality">
+                <field name="op">1</field>
+                <value name="first">
+                  <block type="get">
+                    <field name="name">ir</field>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="integer">
+                    <field name="value">17</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="then">
+              <block type="set">
+                <field name="name">last_push</field>
+                <value name="value">
+                  <block type="get">
+                    <field name="name">ir</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="return-value">
+                <value name="value">
+                  <block type="get">
+                    <field name="name">last_push</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="0">
+    </mutation>
+    <field name="name">DIAL_REVERSE</field>
+    <statement name="body">
+      <block type="return-value">
+        <value name="value">
+          <block type="arithmetic">
+            <field name="op">2</field>
+            <value name="first">
+              <block type="BASIC:DIAL_GET_COUNTER"/>
+            </value>
+            <value name="second">
+              <block type="integer">
+                <field name="value">-1</field>
+              </block>
+            </value>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="1"/>
+    <field name="name">SWITCH_STATE_CHANGED</field>
+    <field name="arg0">TOGGLE_SWITCH_PIN</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">CURRENT_TOGGLE_SWITCH_STATE</field>
+        <value name="value">
+          <block type="BUILTIN:DIGITAL_READ">
+            <value name="0">
+              <block type="get">
+                <field name="name">TOGGLE_SWITCH_PIN</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="if">
+            <value name="condition">
+              <block type="equality">
+                <field name="op">1</field>
+                <value name="first">
+                  <block type="get">
+                    <field name="name">LAST_TOGGLE_SWITCH_STATE</field>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="get">
+                    <field name="name">CURRENT_TOGGLE_SWITCH_STATE</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="then">
+              <block type="if">
+                <value name="condition">
+                  <block type="equality">
+                    <field name="op">0</field>
+                    <value name="first">
+                      <block type="get">
+                        <field name="name">LAST_TOGGLE_SWITCH_STATE</field>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="bool">
+                        <field name="value">1</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="then">
+                  <block type="set">
+                    <field name="name">LAST_TOGGLE_SWITCH_STATE</field>
+                    <value name="value">
+                      <block type="bool">
+                        <field name="value">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="else">
+                    <statement name="then">
+                      <block type="set">
+                        <field name="name">LAST_TOGGLE_SWITCH_STATE</field>
+                        <value name="value">
+                          <block type="bool">
+                            <field name="value">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="return-value">
+                        <value name="value">
+                          <block type="bool">
+                            <field name="value">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="else">
+                <statement name="then">
+                  <block type="return-value">
+                    <value name="value">
+                      <block type="bool">
+                        <field name="value">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="1"/>
+    <field name="name">BUTTON_PRESSED</field>
+    <field name="arg0">pin</field>
+    <statement name="body">
+      <block type="if">
+        <value name="condition">
+          <block type="not">
+            <value name="first">
+              <block type="BUILTIN:DIGITAL_READ">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">pin</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="then">
+          <block type="while">
+            <value name="condition">
+              <block type="not">
+                <value name="first">
+                  <block type="BUILTIN:DIGITAL_READ">
+                    <value name="0">
+                      <block type="get">
+                        <field name="name">pin</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="return-value">
+                <value name="value">
+                  <block type="bool">
+                    <field name="value">1</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <next>
+          <block type="else">
+            <statement name="then">
+              <block type="return-value">
+                <value name="value">
+                  <block type="bool">
+                    <field name="value">0</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="2"/>
+    <field name="name">GET_TOUCH_THRESHOLD</field>
+    <field name="arg0">duration2</field>
+    <field name="arg1">threshold2</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">start</field>
+        <value name="value">
+          <block type="BUILTIN:TIME" />
+        </value>
+        <next>
+          <block type="while">
+            <value name="condition">
+              <block type="condition">
+                <field name="op">1</field>
+                <value name="first">
+                  <block type="equality">
+                    <field name="op">0</field>
+                    <value name="first">
+                      <block type="get">
+                        <field name="name">duration2</field>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="integer">
+                        <field name="value">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="compare">
+                    <field name="op">1</field>
+                    <value name="first">
+                      <block type="arithmetic">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="BUILTIN:TIME" />
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">start</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="get">
+                        <field name="name">duration2</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="body">
+              <block type="if">
+                <value name="condition">
+                  <block type="compare">
+                    <field name="op">1</field>
+                    <value name="first">
+                      <block type="BUILTIN:TOUCH_READ">
+                        <value name="0">
+                          <block type="digital-pin">
+                            <field name="value">4</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="get">
+                        <field name="name">threshold2</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="then">
+                  <block type="while">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="BUILTIN:TOUCH_READ">
+                            <value name="0">
+                              <block type="digital-pin">
+                                <field name="value">4</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">threshold2</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="return-value">
+                        <value name="value">
+                          <block type="integer">
+                            <field name="value">3</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <next>
+                  <block type="if">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="BUILTIN:TOUCH_READ">
+                            <value name="0">
+                              <block type="digital-pin">
+                                <field name="value">14</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">threshold2</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="then">
+                      <block type="while">
+                        <value name="condition">
+                          <block type="compare">
+                            <field name="op">1</field>
+                            <value name="first">
+                              <block type="BUILTIN:TOUCH_READ">
+                                <value name="0">
+                                  <block type="digital-pin">
+                                    <field name="value">14</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="second">
+                              <block type="get">
+                                <field name="name">threshold2</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="return-value">
+                            <value name="value">
+                              <block type="integer">
+                                <field name="value">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="if">
+                        <value name="condition">
+                          <block type="compare">
+                            <field name="op">1</field>
+                            <value name="first">
+                              <block type="BUILTIN:TOUCH_READ">
+                                <value name="0">
+                                  <block type="digital-pin">
+                                    <field name="value">15</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="second">
+                              <block type="get">
+                                <field name="name">threshold2</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="then">
+                          <block type="while">
+                            <value name="condition">
+                              <block type="compare">
+                                <field name="op">1</field>
+                                <value name="first">
+                                  <block type="BUILTIN:TOUCH_READ">
+                                    <value name="0">
+                                      <block type="digital-pin">
+                                        <field name="value">15</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="second">
+                                  <block type="get">
+                                    <field name="name">threshold2</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="return-value">
+                                <value name="value">
+                                  <block type="integer">
+                                    <field name="value">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="if">
+                            <value name="condition">
+                              <block type="compare">
+                                <field name="op">1</field>
+                                <value name="first">
+                                  <block type="BUILTIN:TOUCH_READ">
+                                    <value name="0">
+                                      <block type="digital-pin">
+                                        <field name="value">27</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="second">
+                                  <block type="get">
+                                    <field name="name">threshold2</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="then">
+                              <block type="while">
+                                <value name="condition">
+                                  <block type="compare">
+                                    <field name="op">1</field>
+                                    <value name="first">
+                                      <block type="BUILTIN:TOUCH_READ">
+                                        <value name="0">
+                                          <block type="digital-pin">
+                                            <field name="value">27</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="second">
+                                      <block type="get">
+                                        <field name="name">threshold2</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="return-value">
+                                    <value name="value">
+                                      <block type="integer">
+                                        <field name="value">2</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="return-value">
+                <value name="value">
+                  <block type="integer">
+                    <field name="value">-1</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="1">
+    </mutation>
+    <field name="name">GET_TOUCH</field>
+    <field name="arg0">duration</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">start</field>
+        <value name="value">
+          <block type="BUILTIN:TIME">
+          </block>
+        </value>
+        <next>
+          <block type="while">
+            <value name="condition">
+              <block type="condition">
+                <field name="op">1</field>
+                <value name="first">
+                  <block type="equality">
+                    <field name="op">0</field>
+                    <value name="first">
+                      <block type="get">
+                        <field name="name">duration</field>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="integer">
+                        <field name="value">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="compare">
+                    <field name="op">1</field>
+                    <value name="first">
+                      <block type="arithmetic">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="BUILTIN:TIME">
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">start</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="get">
+                        <field name="name">duration</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="body">
+              <block type="if">
+                <value name="condition">
+                  <block type="compare">
+                    <field name="op">1</field>
+                    <value name="first">
+                      <block type="BUILTIN:TOUCH_READ">
+                        <value name="0">
+                          <block type="digital-pin">
+                            <field name="value">4</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="second">
+                      <block type="integer">
+                        <field name="value">35</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="then">
+                  <block type="while">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="BUILTIN:TOUCH_READ">
+                            <value name="0">
+                              <block type="digital-pin">
+                                <field name="value">4</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="integer">
+                            <field name="value">35</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="return-value">
+                        <value name="value">
+                          <block type="integer">
+                            <field name="value">3</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <next>
+                  <block type="if">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="BUILTIN:TOUCH_READ">
+                            <value name="0">
+                              <block type="digital-pin">
+                                <field name="value">14</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="integer">
+                            <field name="value">35</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="then">
+                      <block type="while">
+                        <value name="condition">
+                          <block type="compare">
+                            <field name="op">1</field>
+                            <value name="first">
+                              <block type="BUILTIN:TOUCH_READ">
+                                <value name="0">
+                                  <block type="digital-pin">
+                                    <field name="value">14</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="second">
+                              <block type="integer">
+                                <field name="value">35</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="return-value">
+                            <value name="value">
+                              <block type="integer">
+                                <field name="value">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="if">
+                        <value name="condition">
+                          <block type="compare">
+                            <field name="op">1</field>
+                            <value name="first">
+                              <block type="BUILTIN:TOUCH_READ">
+                                <value name="0">
+                                  <block type="digital-pin">
+                                    <field name="value">15</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="second">
+                              <block type="integer">
+                                <field name="value">35</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="then">
+                          <block type="while">
+                            <value name="condition">
+                              <block type="compare">
+                                <field name="op">1</field>
+                                <value name="first">
+                                  <block type="BUILTIN:TOUCH_READ">
+                                    <value name="0">
+                                      <block type="digital-pin">
+                                        <field name="value">15</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="second">
+                                  <block type="integer">
+                                    <field name="value">35</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="return-value">
+                                <value name="value">
+                                  <block type="integer">
+                                    <field name="value">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="if">
+                            <value name="condition">
+                              <block type="compare">
+                                <field name="op">1</field>
+                                <value name="first">
+                                  <block type="BUILTIN:TOUCH_READ">
+                                    <value name="0">
+                                      <block type="digital-pin">
+                                        <field name="value">27</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="second">
+                                  <block type="integer">
+                                    <field name="value">35</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="then">
+                              <block type="while">
+                                <value name="condition">
+                                  <block type="compare">
+                                    <field name="op">1</field>
+                                    <value name="first">
+                                      <block type="BUILTIN:TOUCH_READ">
+                                        <value name="0">
+                                          <block type="digital-pin">
+                                            <field name="value">27</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="second">
+                                      <block type="integer">
+                                        <field name="value">35</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="return-value">
+                                    <value name="value">
+                                      <block type="integer">
+                                        <field name="value">2</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="return-value">
+                <value name="value">
+                  <block type="integer">
+                    <field name="value">-1</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <!-- Sound / Play notes -->
+  <block type="sub-def">
+    <mutation num_arguments="3"/>
+    <field name="name">PLAY_TONE_DURATION</field>
+    <field name="arg0">PIN</field>
+    <field name="arg1">FREQUENCY</field>
+    <field name="arg2">MILLISECONDS</field>
+    <statement name="body">
+      <block type="TONES:PLAY_TONE">
+        <value name="0">
+          <block type="get">
+            <field name="name">PIN</field>
+          </block>
+        </value>
+        <value name="1">
+          <block type="get">
+            <field name="name">FREQUENCY</field>
+          </block>
+        </value>
+        <next>
+          <block type="BUILTIN:DELAY">
+            <value name="0">
+              <block type="get">
+                <field name="name">MILLISECONDS</field>
+              </block>
+            </value>
+            <next>
+              <block type="TONES:STOP_TONE">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">PIN</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <!-- Boolean string and print -->
+  <block type="func-def">
+    <mutation num_arguments="1"/>
+    <field name="name">BOOLEAN_TO_STRING</field>
+    <field name="arg0">VALUE</field>
+    <statement name="body">
+      <block type="if">
+        <value name="condition">
+          <block type="get">
+            <field name="name">VALUE</field>
+          </block>
+        </value>
+        <statement name="then">
+          <block type="return-value">
+            <value name="value">
+              <block type="string">
+                <field name="value">True</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="else">
+            <statement name="then">
+              <block type="return-value">
+                <value name="value">
+                  <block type="string">
+                    <field name="value">False</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="sub-def">
+    <mutation num_arguments="1"/>
+    <field name="name">PRINT_BOOLEAN</field>
+    <field name="arg0">VALUE</field>
+    <statement name="body">
+      <block type="if">
+        <value name="condition">
+          <block type="get">
+            <field name="name">VALUE</field>
+          </block>
+        </value>
+        <statement name="then">
+          <block type="BUILTIN:PRINT_STRING">
+            <value name="0">
+              <block type="string">
+                <field name="value">True</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <next>
+          <block type="else">
+            <statement name="then">
+              <block type="BUILTIN:PRINT_STRING">
+                <value name="0">
+                  <block type="string">
+                    <field name="value">False</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <!-- Morse coding -->
+  <block type="func-def">
+    <mutation num_arguments="1">
+        </mutation>
+    <field name="name">MORSE_CODE_FROM_STRING</field>
+    <field name="arg0">VALUE</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">accumulator</field>
+        <value name="value">
+          <block type="integer">
+            <field name="value">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="set">
+            <field name="name">idx</field>
+            <value name="value">
+              <block type="integer">
+                <field name="value">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="set">
+                <field name="name">len</field>
+                <value name="value">
+                  <block type="STRING:STRLEN">
+                    <value name="0">
+                      <block type="get">
+                        <field name="name">VALUE</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="while">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="get">
+                            <field name="name">idx</field>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">len</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="body">
+                      <block type="set">
+                        <field name="name">dit</field>
+                        <value name="value">
+                          <block type="STRING:SUBSTR">
+                            <value name="0">
+                              <block type="get">
+                                <field name="name">VALUE</field>
+                              </block>
+                            </value>
+                            <value name="1">
+                              <block type="get">
+                                <field name="name">idx</field>
+                              </block>
+                            </value>
+                            <value name="2">
+                              <block type="integer">
+                                <field name="value">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="comment">
+                            <field name="text">converting to trinary so 5 count codes &lt; 32,000</field>
+                            <next>
+                              <block type="if">
+                                <value name="condition">
+                                  <block type="STRING:STRING_EQUALS">
+                                    <value name="0">
+                                      <block type="get">
+                                        <field name="name">dit</field>
+                                      </block>
+                                    </value>
+                                    <value name="1">
+                                      <block type="string">
+                                        <field name="value">.</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="then">
+                                  <block type="set">
+                                    <field name="name">accumulator</field>
+                                    <value name="value">
+                                      <block type="arithmetic">
+                                        <field name="op">2</field>
+                                        <value name="first">
+                                          <block type="get">
+                                            <field name="name">accumulator</field>
+                                          </block>
+                                        </value>
+                                        <value name="second">
+                                          <block type="integer">
+                                            <field name="value">3</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="set">
+                                        <field name="name">accumulator</field>
+                                        <value name="value">
+                                          <block type="arithmetic">
+                                            <field name="op">0</field>
+                                            <value name="first">
+                                              <block type="get">
+                                                <field name="name">accumulator</field>
+                                              </block>
+                                            </value>
+                                            <value name="second">
+                                              <block type="integer">
+                                                <field name="value">1</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="else-if">
+                                    <value name="condition">
+                                      <block type="STRING:STRING_EQUALS">
+                                        <value name="0">
+                                          <block type="get">
+                                            <field name="name">dit</field>
+                                          </block>
+                                        </value>
+                                        <value name="1">
+                                          <block type="string">
+                                            <field name="value">-</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <statement name="then">
+                                      <block type="set">
+                                        <field name="name">accumulator</field>
+                                        <value name="value">
+                                          <block type="arithmetic">
+                                            <field name="op">2</field>
+                                            <value name="first">
+                                              <block type="get">
+                                                <field name="name">accumulator</field>
+                                              </block>
+                                            </value>
+                                            <value name="second">
+                                              <block type="integer">
+                                                <field name="value">3</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="set">
+                                            <field name="name">accumulator</field>
+                                            <value name="value">
+                                              <block type="arithmetic">
+                                                <field name="op">0</field>
+                                                <value name="first">
+                                                  <block type="get">
+                                                    <field name="name">accumulator</field>
+                                                  </block>
+                                                </value>
+                                                <value name="second">
+                                                  <block type="integer">
+                                                    <field name="value">2</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="set">
+                                        <field name="name">idx</field>
+                                        <value name="value">
+                                          <block type="arithmetic">
+                                            <field name="op">0</field>
+                                            <value name="first">
+                                              <block type="get">
+                                                <field name="name">idx</field>
+                                              </block>
+                                            </value>
+                                            <value name="second">
+                                              <block type="integer">
+                                                <field name="value">1</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="return-value">
+                        <value name="value">
+                          <block type="get">
+                            <field name="name">accumulator</field>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <!-- Pampered Plant -->
+  <block type="sub-def">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_MOISTURE_TEST</field>
+    <statement name="body">
+      <block type="BUILTIN:PRINT_STRING">
+        <value name="0">
+          <block type="string">
+            <field name="value">moisture value</field>
+          </block>
+        </value>
+        <next>
+          <block type="set">
+            <field name="name">moisture</field>
+            <value name="value">
+              <block type="BUILTIN:ANALOG_READ">
+                <value name="0">
+                  <block type="digital-pin">
+                    <field name="value">33</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:PRINT_NUMBER">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">moisture</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="BUILTIN:DELAY">
+                    <value name="0">
+                      <block type="integer">
+                        <field name="value">1000</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="sub-def">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_LIGHT_TEST</field>
+    <statement name="body">
+      <block type="BUILTIN:PRINT_STRING">
+        <value name="0">
+          <block type="string">
+            <field name="value">light value</field>
+          </block>
+        </value>
+        <next>
+          <block type="set">
+            <field name="name">light</field>
+            <value name="value">
+              <block type="BUILTIN:ANALOG_READ">
+                <value name="0">
+                  <block type="digital-pin">
+                    <field name="value">35</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:PRINT_NUMBER">
+                <value name="0">
+                  <block type="get">
+                    <field name="name">light</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="BUILTIN:DELAY">
+                    <value name="0">
+                      <block type="integer">
+                        <field name="value">1000</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="sub-def">
+    <mutation num_arguments="2"/>
+    <field name="name">PLANT_CHECK_SOIL</field>
+    <field name="arg0">DAMP_LEVEL</field>
+    <field name="arg1">WET_LEVEL</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">moisture</field>
+        <value name="value">
+          <block type="BUILTIN:ANALOG_READ">
+            <value name="0">
+              <block type="digital-pin">
+                <field name="value">33</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="sub-call">
+            <mutation num_arguments="0"/>
+            <field name="name">PLANT_MOISTURE_INDICATOR</field>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="if">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">1</field>
+                        <value name="first">
+                          <block type="get">
+                            <field name="name">moisture</field>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">DAMP_LEVEL</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="then">
+                      <block type="sub-call">
+                        <mutation num_arguments="0"/>
+                        <field name="name">PLANT_DRY_SYMBOL</field>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="else-if">
+                        <value name="condition">
+                          <block inline="false" type="condition">
+                            <field name="op">0</field>
+                            <value name="first">
+                              <block type="compare">
+                                <field name="op">2</field>
+                                <value name="first">
+                                  <block type="get">
+                                    <field name="name">moisture</field>
+                                  </block>
+                                </value>
+                                <value name="second">
+                                  <block type="get">
+                                    <field name="name">DAMP_LEVEL</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="second">
+                              <block type="compare">
+                                <field name="op">1</field>
+                                <value name="first">
+                                  <block type="get">
+                                    <field name="name">moisture</field>
+                                  </block>
+                                </value>
+                                <value name="second">
+                                  <block type="get">
+                                    <field name="name">WET_LEVEL</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="then">
+                          <block type="sub-call">
+                            <mutation num_arguments="0"/>
+                            <field name="name">PLANT_DAMP_SYMBOL</field>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="else">
+                            <statement name="then">
+                              <block type="sub-call">
+                                <mutation num_arguments="0"/>
+                                <field name="name">PLANT_WET_SYMBOL</field>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="sub-def">
+    <mutation num_arguments="1"/>
+    <field name="name">PLANT_CHECK_LIGHT</field>
+    <field name="arg0">ENOUGH_LIGHT</field>
+    <statement name="body">
+      <block type="set">
+        <field name="name">light</field>
+        <value name="value">
+          <block type="BUILTIN:ANALOG_READ">
+            <value name="0">
+              <block type="digital-pin">
+                <field name="value">35</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="sub-call">
+            <mutation num_arguments="0"/>
+            <field name="name">PLANT_LIGHT_INDICATOR</field>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="if">
+                    <value name="condition">
+                      <block type="compare">
+                        <field name="op">0</field>
+                        <value name="first">
+                          <block type="get">
+                            <field name="name">light</field>
+                          </block>
+                        </value>
+                        <value name="second">
+                          <block type="get">
+                            <field name="name">ENOUGH_LIGHT</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="then">
+                      <block type="sub-call">
+                        <mutation num_arguments="0"/>
+                        <field name="name">PLANT_BRIGHT_SYMBOL</field>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="else">
+                        <statement name="then">
+                          <block type="sub-call">
+                            <mutation num_arguments="0"/>
+                            <field name="name">PLANT_DARK_SYMBOL</field>
+                          </block>
+                        </statement>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+<block type="func-def"><mutation num_arguments="1"></mutation><field name="name">invert_analog_read</field><field name="arg0">pin</field><statement name="body"><block type="return-value"><value name="value"><block type="arithmetic"><field name="op">1</field><value name="first"><block type="integer"><field name="value">1023</field></block></value><value name="second"><block type="BUILTIN:ANALOG_READ"><value name="0"><block type="get"><field name="name">pin</field></block></value></block></value></block></value></block></statement></block>
+
+<block type="sub-def"><mutation num_arguments="0"></mutation><field name="name">PLANT_MOISTURE_TEST_2</field><statement name="body"><block type="BUILTIN:PRINT_STRING"><value name="0"><block type="string"><field name="value">moisture value</field></block></value><next><block type="set"><field name="name">moisture</field><value name="value"><block type="func-call"><mutation num_arguments="1"></mutation><field name="name">invert_analog_read</field><value name="0"><block type="digital-pin"><field name="value">33</field></block></value></block></value><next><block type="BUILTIN:PRINT_NUMBER"><value name="0"><block type="get"><field name="name">moisture</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></next></block></next></block></statement></block>
+
+<block type="sub-def"><mutation num_arguments="0"></mutation><field name="name">PLANT_LIGHT_TEST_2</field><statement name="body"><block type="BUILTIN:PRINT_STRING"><value name="0"><block type="string"><field name="value">light value</field></block></value><next><block type="set"><field name="name">light</field><value name="value"><block type="func-call"><mutation num_arguments="1"></mutation><field name="name">invert_analog_read</field><value name="0"><block type="digital-pin"><field name="value">35</field></block></value></block></value><next><block type="BUILTIN:PRINT_NUMBER"><value name="0"><block type="get"><field name="name">light</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></next></block></next></block></statement></block>
+
+<block type="sub-def"><mutation num_arguments="2"></mutation><field name="name">PLANT_CHECK_SOIL_2</field><field name="arg0">DAMP_LEVEL</field><field name="arg1">WET_LEVEL</field><statement name="body"><block type="set"><field name="name">moisture</field><value name="value"><block type="func-call"><mutation num_arguments="1"></mutation><field name="name">invert_analog_read</field><value name="0"><block type="digital-pin"><field name="value">33</field></block></value></block></value><next><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_MOISTURE_INDICATOR</field><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value><next><block type="if"><value name="condition"><block type="compare"><field name="op">1</field><value name="first"><block type="get"><field name="name">moisture</field></block></value><value name="second"><block type="get"><field name="name">DAMP_LEVEL</field></block></value></block></value><statement name="then"><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_DRY_SYMBOL</field></block></statement><next><block type="else-if"><value name="condition"><block type="condition" inline="false"><field name="op">0</field><value name="first"><block type="compare"><field name="op">2</field><value name="first"><block type="get"><field name="name">moisture</field></block></value><value name="second"><block type="get"><field name="name">DAMP_LEVEL</field></block></value></block></value><value name="second"><block type="compare"><field name="op">1</field><value name="first"><block type="get"><field name="name">moisture</field></block></value><value name="second"><block type="get"><field name="name">WET_LEVEL</field></block></value></block></value></block></value><statement name="then"><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_DAMP_SYMBOL</field></block></statement><next><block type="else"><statement name="then"><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_WET_SYMBOL</field></block></statement></block></next></block></next></block></next></block></next></block></next></block></statement></block>
+
+<block type="sub-def"><mutation num_arguments="1"></mutation><field name="name">PLANT_CHECK_LIGHT_2</field><field name="arg0">ENOUGH_LIGHT</field><statement name="body"><block type="set"><field name="name">light</field><value name="value"><block type="func-call"><mutation num_arguments="1"></mutation><field name="name">invert_analog_read</field><value name="0"><block type="digital-pin"><field name="value">35</field></block></value></block></value><next><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_LIGHT_INDICATOR</field><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value><next><block type="if"><value name="condition"><block type="compare"><field name="op">0</field><value name="first"><block type="get"><field name="name">light</field></block></value><value name="second"><block type="get"><field name="name">ENOUGH_LIGHT</field></block></value></block></value><statement name="then"><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_BRIGHT_SYMBOL</field></block></statement><next><block type="else"><statement name="then"><block type="sub-call"><mutation num_arguments="0"></mutation><field name="name">PLANT_DARK_SYMBOL</field></block></statement></block></next></block></next></block></next></block></next></block></statement></block>
+
+  <!-- stubs -->
+  <block type="global-variable">
+    <field name="name">display</field>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_MOISTURE_INDICATOR</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for "the next symbol is to indicate moisture"</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">10100000</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">11100000</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">10110000</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">01001000</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">00010000</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">00100111</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">00111101</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">00000111</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_DRY_SYMBOL</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for Dry</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">01100110</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">01100110</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">01000010</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_DAMP_SYMBOL</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for Moist</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">01100110</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">01100110</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_WET_SYMBOL</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for Wet</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">01100110</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">01100110</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">01000010</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_LIGHT_INDICATOR</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for "the next symbol is to indicate light"</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">00011000</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">00100100</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">01000010</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">01000010</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">00100100</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">00100100</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_DARK_SYMBOL</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for Dark</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">00010100</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">00101010</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">01000001</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">10000010</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">01111100</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">00000000</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="stub">
+    <mutation num_arguments="0"/>
+    <field name="name">PLANT_BRIGHT_SYMBOL</field>
+    <statement name="body">
+      <block type="comment">
+        <field name="text">Animation for Bright</field>
+        <next>
+          <block type="LED_MATRIX:SET_MATRIX">
+            <value name="0">
+              <block type="get">
+                <field name="name">display</field>
+              </block>
+            </value>
+            <value name="1">
+              <block type="binary">
+                <field name="value">10011001</field>
+              </block>
+            </value>
+            <value name="2">
+              <block type="binary">
+                <field name="value">01011010</field>
+              </block>
+            </value>
+            <value name="3">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <value name="4">
+              <block type="binary">
+                <field name="value">11100111</field>
+              </block>
+            </value>
+            <value name="5">
+              <block type="binary">
+                <field name="value">11100111</field>
+              </block>
+            </value>
+            <value name="6">
+              <block type="binary">
+                <field name="value">00111100</field>
+              </block>
+            </value>
+            <value name="7">
+              <block type="binary">
+                <field name="value">01011010</field>
+              </block>
+            </value>
+            <value name="8">
+              <block type="binary">
+                <field name="value">10011001</field>
+              </block>
+            </value>
+            <next>
+              <block type="BUILTIN:DELAY">
+                <value name="0">
+                  <block type="integer">
+                    <field name="value">1000</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="func-def">
+    <mutation num_arguments="2"/>
+    <field name="name">TUPLE</field>
+    <field name="arg0">TUPLE_ARG_0</field>
+    <field name="arg1">TUPLE_ARG_1</field>
+    <statement name="body">
+      <block type="return-value">
+        <value name="value">
+          <block type="arithmetic">
+            <field name="op">0</field>
+            <value name="first">
+              <block type="arithmetic">
+                <field name="op">2</field>
+                <value name="first">
+                  <block type="get">
+                    <field name="name">TUPLE_ARG_0</field>
+                  </block>
+                </value>
+                <value name="second">
+                  <block type="integer">
+                    <field name="value">65536</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="second">
+              <block type="get">
+                <field name="name">TUPLE_ARG_1</field>
+              </block>
+            </value>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <!-- AEv2 wrapper blocks -->
+  <block type="global-variable"> <field name="name">g_file_handle</field> </block>
+  <block type="global-variable"> <field name="name">g_sound_handle</field> </block>
+
+  <block type="sub-def" x="49.598724365234375" y="208.6441650390625"><mutation num_arguments="1"></mutation><field name="name">ae_sd_init</field><field name="arg0">pin</field><statement name="body"><block type="FILE:MOUNT_SD"><value name="0"><block type="get"><field name="name">pin</field></block></value><next><block type="set"><field name="name">g_file_handle</field><value name="value"><block type="integer"><field name="value">-1</field></block></value></block></next></block></statement></block>
+
+  <block type="func-def" x="360" y="-88"><mutation num_arguments="1"></mutation><field name="name">ae_play_file</field><field name="arg0">name</field><statement name="body"><block type="if"><value name="condition"><block type="equality"><field name="op">1</field><value name="first"><block type="get"><field name="name">g_file_handle</field></block></value><value name="second"><block type="integer"><field name="value">-1</field></block></value></block></value><statement name="then"><block type="if"><value name="condition"><block type="FILE:CLOSE"><value name="0"><block type="get"><field name="name">g_file_handle</field></block></value></block></value></block></statement><next><block type="set"><field name="name">g_file_handle</field><value name="value"><block type="FILE:OPEN"><value name="0"><block type="get"><field name="name">name</field></block></value><value name="1"><block type="FILE:FILE_FLAGS"><field name="value">1</field></block></value></block></value><next><block type="return-value"><value name="value"><block type="TONES:NEW_FILE"><value name="0"><block type="get"><field name="name">g_file_handle</field></block></value></block></value></block></next></block></next></block></statement></block>
+
+  <block type="sub-def" x="47" y="434"><mutation num_arguments="2"></mutation><field name="name">ae_play_file_simple</field><field name="arg0">name</field><field name="arg1">volume</field><statement name="body"><block type="set"><field name="name">g_sound_handle</field><value name="value"><block type="func-call"><mutation num_arguments="1"></mutation><field name="name">ae_play_file</field><value name="0"><block type="get"><field name="name">name</field></block></value></block></value><next><block type="TONES:PLAY_SOUND"><value name="0"><block type="get"><field name="name">g_sound_handle</field></block></value><next><block type="TONES:SET_EFFECT_VALUE"><value name="0"><block type="TONES:MUSIC_EFFECT"><field name="value">0</field></block></value><value name="1"><block type="get"><field name="name">volume</field></block></value></block></next></block></next></block></statement></block>
+
+  <block type="func-def" x="45.888519287109375" y="770.5347900390625"><mutation num_arguments="0"></mutation><field name="name">ae_is_playing_simple</field><statement name="body"><block type="return-value"><value name="value"><block type="not"><value name="first"><block type="TONES:IS_FINISHED"><value name="0"><block type="get"><field name="name">g_sound_handle</field></block></value></block></value></block></value></block></statement></block>
+
+<block xmlns="https://developers.google.com/blockly/xml" type="func-def" x="-988.5380859375" y="470.55078125"><mutation xmlns="http://www.w3.org/1999/xhtml" num_arguments="1"></mutation><field name="name">ae_file_from_index</field><field name="arg0">index</field><statement name="body"><block type="set"><field name="name">did</field><value name="value"><block type="FILE:OPEN"><value name="0"><block type="string"><field name="value">/mp3</field></block></value><value name="1"><block type="FILE:FILE_FLAGS"><field name="value">1</field></block></value></block></value><next><block type="set"><field name="name">retval</field><value name="value"><block type="string"><field name="value">Text</field></block></value><next><block type="if"><value name="condition"><block type="equality"><field name="op">1</field><value name="first"><block type="get"><field name="name">did</field></block></value><value name="second"><block type="integer"><field name="value">-1</field></block></value></block></value><statement name="then"><block type="while"><value name="condition"><block type="bool"><field name="value">1</field></block></value><statement name="body"><block type="set"><field name="name">fid</field><value name="value"><block type="FILE:DIR_NEXT"><value name="0"><block type="get"><field name="name">did</field></block></value></block></value><next><block type="if"><value name="condition"><block type="equality"><field name="op">0</field><value name="first"><block type="get"><field name="name">fid</field></block></value><value name="second"><block type="integer"><field name="value">-1</field></block></value></block></value><statement name="then"><block type="break"/></statement><next><block type="set"><field name="name">filename</field><value name="value"><block type="FILE:NAME"><value name="0"><block type="get"><field name="name">fid</field></block></value></block></value><next><block type="if"><value name="condition"><block type="not"><value name="first"><block type="STRING:STRING_EQUALS"><value name="0"><block type="STRING:SUBSTR"><value name="0"><block type="get"><field name="name">filename</field></block></value><value name="1"><block type="integer"><field name="value">0</field></block></value><value name="2"><block type="integer"><field name="value">1</field></block></value></block></value><value name="1"><block type="string"><field name="value">/</field></block></value></block></value></block></value><statement name="then"><block type="set"><field name="name">filename</field><value name="value"><block type="STRING:CONCATENATE"><value name="0"><block type="string"><field name="value">/mp3/</field></block></value><value name="1"><block type="get"><field name="name">filename</field></block></value></block></value></block></statement><next><block type="if"><value name="condition"><block type="FILE:CLOSE"><value name="0"><block type="get"><field name="name">fid</field></block></value></block></value><next><block type="if"><value name="condition"><block type="equality"><field name="op">0</field><value name="first"><block type="STRING:STRING_TO_NUMBER"><value name="0"><block type="STRING:SUBSTR"><value name="0"><block type="get"><field name="name">filename</field></block></value><value name="1"><block type="integer"><field name="value">5</field></block></value><value name="2"><block type="integer"><field name="value">4</field></block></value></block></value></block></value><value name="second"><block type="get"><field name="name">index</field></block></value></block></value><statement name="then"><block type="set"><field name="name">retval</field><value name="value"><block type="get"><field name="name">filename</field></block></value><next><block type="break"/></next></block></statement></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement><next><block type="if"><value name="condition"><block type="FILE:CLOSE"><value name="0"><block type="get"><field name="name">did</field></block></value></block></value><next><block type="return-value"><value name="value"><block type="get"><field name="name">retval</field></block></value></block></next></block></next></block></next></block></next></block></statement></block>
+
+<block xmlns="https://developers.google.com/blockly/xml" type="func-def" x="616.8046874999999" y="34.40234374999994"><mutation xmlns="http://www.w3.org/1999/xhtml" num_arguments="1"></mutation><field name="name">ae_is_playing</field><field name="arg0">sound</field><statement name="body"><block type="return-value"><value name="value"><block type="not"><value name="first"><block type="TONES:IS_FINISHED"><value name="0"><block type="get"><field name="name">sound</field></block></value></block></value></block></value></block></statement></block>
+
+<block xmlns="https://developers.google.com/blockly/xml" type="sub-def" x="201.2998046875" y="369.0869140625"><mutation xmlns="http://www.w3.org/1999/xhtml" num_arguments="4"></mutation><field name="name">turn_wrapper</field><field name="arg0">target_angle_p</field><field name="arg1">speed_p</field><field name="arg2">direction_p</field><field name="arg3">gyro_p</field><statement name="body"><block type="set"><field name="name">target_angle_</field><value name="value"><block type="arithmetic"><field name="op">0</field><value name="first"><block type="MPU:MPU_READ_GYRO" inline="true"><value name="0"><block type="get"><field name="name">gyro_p</field></block></value><value name="1"><block type="MPU:AXIS"><field name="value">2</field></block></value></block></value><value name="second"><block type="get"><field name="name">target_angle_p</field></block></value></block></value><next><block type="set"><field name="name">temp</field><value name="value"><block type="arithmetic"><field name="op">0</field><value name="first"><block type="get"><field name="name">direction_p</field></block></value><value name="second"><block type="integer"><field name="value">0</field></block></value></block></value><next><block type="if"><value name="condition"><block type="equality"><field name="op">0</field><value name="first"><block type="get"><field name="name">temp</field></block></value><value name="second"><block type="DC_MOTOR:TURN_TYPE"><field name="value">1</field></block></value></block></value><statement name="then"><block type="set"><field name="name">target_angle_</field><value name="value"><block type="arithmetic"><field name="op">1</field><value name="first"><block type="MPU:MPU_READ_GYRO" inline="true"><value name="0"><block type="get"><field name="name">gyro_p</field></block></value><value name="1"><block type="MPU:AXIS"><field name="value">2</field></block></value></block></value><value name="second"><block type="get"><field name="name">target_angle_p</field></block></value></block></value></block></statement><next><block type="set"><field name="name">time_started_</field><value name="value"><block type="bool"><field name="value">0</field></block></value><next><block type="while"><value name="condition"><block type="condition"><field name="op">1</field><value name="first"><block type="not"><value name="first"><block type="get"><field name="name">time_started_</field></block></value></block></value><value name="second"><block type="condition"><field name="op">0</field><value name="first"><block type="get"><field name="name">time_started_</field></block></value><value name="second"><block type="compare"><field name="op">1</field><value name="first"><block type="BUILTIN:TIME"/></value><value name="second"><block type="get"><field name="name">time_</field></block></value></block></value></block></value></block></value><statement name="body"><block type="set"><field name="name">delta_</field><value name="value"><block type="arithmetic"><field name="op">1</field><value name="first"><block type="get"><field name="name">target_angle_</field></block></value><value name="second"><block type="MPU:MPU_READ_GYRO" inline="true"><value name="0"><block type="get"><field name="name">gyro_p</field></block></value><value name="1"><block type="MPU:AXIS"><field name="value">2</field></block></value></block></value></block></value><next><block type="set"><field name="name">speed_</field><value name="value"><block type="arithmetic"><field name="op">0</field><value name="first"><block type="get"><field name="name">speed_p</field></block></value><value name="second"><block type="BUILTIN:ABS"><value name="0"><block type="get"><field name="name">delta_</field></block></value></block></value></block></value><next><block type="if"><value name="condition"><block type="compare"><field name="op">1</field><value name="first"><block type="BUILTIN:ABS"><value name="0"><block type="get"><field name="name">delta_</field></block></value></block></value><value name="second"><block type="integer"><field name="value">60</field></block></value></block></value><statement name="then"><block type="set"><field name="name">speed_</field><value name="value"><block type="integer"><field name="value">75</field></block></value></block></statement><next><block type="if"><value name="condition"><block type="compare"><field name="op">0</field><value name="first"><block type="get"><field name="name">delta_</field></block></value><value name="second"><block type="integer"><field name="value">2</field></block></value></block></value><statement name="then"><block type="DC_MOTOR:DC_MOTORS_SPEED_DIR"><value name="0"><block type="get"><field name="name">speed_</field></block></value><value name="1"><block type="integer"><field name="value">1</field></block></value><value name="2"><block type="get"><field name="name">speed_</field></block></value><value name="3"><block type="integer"><field name="value">0</field></block></value><next><block type="set"><field name="name">time_started_</field><value name="value"><block type="bool"><field name="value">0</field></block></value></block></next></block></statement><next><block type="else-if"><value name="condition"><block type="compare"><field name="op">1</field><value name="first"><block type="get"><field name="name">delta_</field></block></value><value name="second"><block type="integer"><field name="value">-2</field></block></value></block></value><statement name="then"><block type="DC_MOTOR:DC_MOTORS_SPEED_DIR"><value name="0"><block type="get"><field name="name">speed_</field></block></value><value name="1"><block type="integer"><field name="value">0</field></block></value><value name="2"><block type="get"><field name="name">speed_</field></block></value><value name="3"><block type="integer"><field name="value">1</field></block></value><next><block type="set"><field name="name">time_started_</field><value name="value"><block type="bool"><field name="value">0</field></block></value></block></next></block></statement><next><block type="else"><statement name="then"><block type="set"><field name="name">time_</field><value name="value"><block type="arithmetic"><field name="op">0</field><value name="first"><block type="BUILTIN:TIME"/></value><value name="second"><block type="integer"><field name="value">0</field></block></value></block></value><next><block type="set"><field name="name">time_started_</field><value name="value"><block type="bool"><field name="value">1</field></block></value></block></next></block></statement></block></next></block></next></block></next></block></next></block></next></block></statement><next><block type="DC_MOTOR:DC_MOTORS_SPEED_DIR"><value name="0"><block type="integer"><field name="value">0</field></block></value><value name="1"><block type="integer"><field name="value">0</field></block></value><value name="2"><block type="integer"><field name="value">0</field></block></value><value name="3"><block type="integer"><field name="value">0</field></block></value></block></next></block></next></block></next></block></next></block></next></block></statement></block>
+
+<block xmlns="https://developers.google.com/blockly/xml" type="sub-def" x="653.626953125" y="21.41992187499983"><mutation xmlns="http://www.w3.org/1999/xhtml" num_arguments="3"></mutation><field name="name">go_straight_wrapper</field><field name="arg0">speed_p</field><field name="arg1">direction_p</field><field name="arg2">gyro_p</field><statement name="body"><block type="set"><field name="name">temp</field><value name="value"><block type="arithmetic"><field name="op">0</field><value name="first"><block type="get"><field name="name">direction_p</field></block></value><value name="second"><block type="integer"><field name="value">0</field></block></value></block></value><next><block type="if"><value name="condition"><block type="equality"><field name="op">0</field><value name="first"><block type="get"><field name="name">temp</field></block></value><value name="second"><block type="DC_MOTOR:DIRECTION_TYPE"><field name="value">1</field></block></value></block></value><statement name="then"><block type="DC_MOTOR:DC_MOTORS_SMART_DRIVE"><value name="0"><block type="get"><field name="name">speed_p</field></block></value><value name="1"><block type="get"><field name="name">gyro_p</field></block></value></block></statement><next><block type="else"><statement name="then"><block type="DC_MOTOR:DC_MOTORS_SMART_DRIVE"><value name="0"><block type="EXTENDED:NEGATE" inline="true"><value name="0"><block type="get"><field name="name">speed_p</field></block></value></block></value><value name="1"><block type="get"><field name="name">gyro_p</field></block></value></block></statement></block></next></block></next></block></statement></block>
+
+</xml>

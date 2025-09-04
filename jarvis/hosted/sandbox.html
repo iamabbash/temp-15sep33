@@ -1,0 +1,65 @@
+<!doctype HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TinkRcode</title>
+
+  <!-- dependencies -->
+  <!--<script src="js/require.js"></script>-->
+  <script src="js/blockly_compressed.js"></script>
+  <script src="js/en.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="res/style.css">
+  <style>
+    #logo {
+      user-select: none;
+      position: absolute;
+      bottom: 50px;
+      left: 150px;
+    }
+
+    #logo-img {
+      margin-left: -50px;
+      margin-bottom: 10px;
+    }
+
+    #notification {
+      visibility: hidden;
+      user-select: none;
+      position: absolute;
+      right: 20px;
+      top: 260px;
+      width: 260px;
+      height: 68px;
+      background-color: rgba(255, 255, 255, 1.0);
+      border: 1px solid black;
+      border-radius: 4px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div id="site-container">
+    
+      <div id="block-area"></div>
+    
+    <div id="notification">
+      <div style="position: absolute; top: 10px; left: 10px;">
+        <img src="res/warning.png" width="50px"/>
+      </div>
+      <div id="notification-text" style="margin-left: 80px; margin-top: 22px;">
+        Error uploading.
+      </div>
+    </div>
+  </div>
+  <span id="tooltiptext"></span>
+  <!-- app code -->
+  <script src="app/hulk.js"></script>
+  <script src="app/banner.js"></script>
+  <script>
+    // run webapp
+    TinkRcodeSite.sandbox();
+  </script>
+</body>
+</html>

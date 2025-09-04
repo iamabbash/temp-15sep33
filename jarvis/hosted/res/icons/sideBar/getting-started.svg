@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="uuid-76d368ef-cf3b-4b1a-bda3-2cc31fe93cad"
+   viewBox="0 0 122.32724 123.79417"
+   version="1.1"
+   sodipodi:docname="getting-started.svg"
+   width="122.32724"
+   height="123.79417"
+   inkscape:version="1.1 (c4e8f9e, 2021-05-24)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1042" />
+  <sodipodi:namedview
+     id="namedview1040"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     showgrid="false"
+     fit-margin-top="25"
+     fit-margin-left="25"
+     fit-margin-right="25"
+     fit-margin-bottom="25"
+     inkscape:zoom="1.0306081"
+     inkscape:cx="-42.208089"
+     inkscape:cy="70.346815"
+     inkscape:window-width="1816"
+     inkscape:window-height="1215"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="uuid-76d368ef-cf3b-4b1a-bda3-2cc31fe93cad" />
+  <g
+     id="uuid-2bae8cfd-f774-47be-a773-a757f871a47b"
+     transform="translate(-44.064062,-29.596273)">
+    <path
+       d="M 127.06211,84.61161 V 125.7205 H 71.734014 V 73.200543 h 46.922876 c 0.67164,-0.92303 1.24377,-1.719041 1.79103,-2.539928 0.0382,-0.05735 -0.008,-0.133556 -0.0768,-0.133556 l -48.734052,0.0035 c -1.421054,0 -2.573046,1.151992 -2.573046,2.573046 v 52.714205 c 0,1.42081 1.151797,2.57261 2.572612,2.57261 h 55.521916 c 1.42129,0 2.57348,-1.15219 2.57348,-2.57348 V 80.924347 c 0,-0.09402 -0.12039,-0.133255 -0.17258,-0.05506 -0.81792,1.225448 -1.65189,2.475146 -2.49738,3.742289 z"
+       fill="#ffffff"
+       id="path1034" />
+  </g>
+  <polyline
+     points="84.055901 96.726708 97.248447 113.496894 138.391304 57.596273"
+     fill="none"
+     stroke="#ffffff"
+     stroke-linecap="round"
+     stroke-miterlimit="10"
+     stroke-width="6"
+     id="polyline1037"
+     transform="translate(-44.064062,-29.596273)" />
+</svg>

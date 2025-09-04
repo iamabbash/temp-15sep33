@@ -1,0 +1,79 @@
+{
+	"builtins" : [
+		{ "kind": 17, "label": "while", "detail": "", "documentation": "While loop", "insertText": "while ${1:True}:\n\t${2:Serial.print(\"Hello, World!\")\n\tTime.delay(250)}\n" },
+		{ "kind": 17, "label": "for", "detail": "", "documentation": "For loop", "insertText": "for ${1:i} in range(${2:0}, ${3:6}):\n\t${4:Serial.print(\"Hello, World!\")\n\tTime.delay(250)}" },
+		{ "kind": 17, "label": "if", "detail": "", "documentation": "If statement", "insertText": "if ${1:True}:\n\t${2:Serial.print(\"Hello, World!\")}\nelse:\n\t${3:Serial.print(\"Hello, World!\")}" },
+		{ "kind": 17, "label": "def", "detail": "", "documentation": "Define a function", "insertText": "def ${1:function}(${2:arguments}):\n\t${3:Serial.print(\"Hello, World!\")\n}" },
+
+		{ "kind": 8, "label": "Data", "detail": "", "documentation": "The Data module contains functions for logging data measurements", "insertText": "Data" },
+		{ "kind": 8, "label": "Lights", "detail": "", "documentation": "The Lights module contains functions for setting RGB pixel colors", "insertText": "Lights" },
+		{ "kind": 8, "label": "Motors", "detail": "", "documentation": "The Motors module contains functions for working with DC motors and servos", "insertText": "Motors" },
+		{ "kind": 8, "label": "Pins", "detail": "", "documentation": "The Pins module contains functions for working with pins", "insertText": "Pins" },
+		{ "kind": 8, "label": "Remote", "detail": "", "documentation": "The Remote module contains functions for reading values from the remote", "insertText": "Remote" },
+		{ "kind": 8, "label": "Sensors", "detail": "", "documentation": "The Sensors module contains functions for reading values from the various sensors", "insertText": "Sensors" },
+		{ "kind": 8, "label": "Serial", "detail": "", "documentation": "The Serial module contains functions for displaying values", "insertText": "Serial" },
+		{ "kind": 8, "label": "Sound", "detail": "", "documentation": "The Sound module contains functions for creating sounds", "insertText": "Sound" },
+		{ "kind": 8, "label": "Time", "detail": "", "documentation": "The Time module contains functions for working with time", "insertText": "Time" },
+
+		{ "kind": 8, "label": "random", "detail": "", "documentation": "The random module contains functions working with random numbers", "insertText": "random" }
+
+	],
+
+	"Data" : [
+		{ "kind": 1, "label": "log", "detail": "", "documentation": "Log a data value for a variable", "insertText": "log(${1:variable_name}, ${2:value})" }
+	],
+
+	"Lights" : [
+		{ "kind": 1, "label": "new_light_set", "detail": "", "documentation": "Create a new light set", "insertText": "new_light_set(${1:pin_num}, ${2:pixel_count})" },
+		{ "kind": 1, "label": "set_light_color", "detail": "", "documentation": "Set a single pixel color", "insertText": "set_light_color(${1:light_set}, ${2:pixel_num}, (${3:255}, ${4:255}, ${5:255}))" },
+		{ "kind": 1, "label": "set_multiple_lights", "detail": "", "documentation": "Set multiple lights to a single color", "insertText": "set_multiple_lights(${1:light_set}, (${2:255}, ${3:255}, ${4:255}), ${5:start}, ${6:end} )" },
+		{ "kind": 1, "label": "set_all_lights", "detail": "", "documentation": "Set all lights to a single color", "insertText": "set_all_lights(${1:light_set}, (${2:255}, ${3:255}, ${4:255}))" },
+		{ "kind": 1, "label": "clear_all_lights", "detail": "", "documentation": "Turn off all lights", "insertText": "clear_all_lights(${1:light_set})" }
+
+	],
+
+	"Motors" : [
+		{ "kind": 1, "label": "dc_setup", "detail": "", "documentation": "Configure DC motors", "insertText": "dc_setup(${1:pin_a1}, ${2:pin_a2}, ${3:pin_b1}, ${4:pin_b2})" },
+		{ "kind": 1, "label": "speed_direction", "detail": "", "documentation": "Set DC motor speed and direction", "insertText": "speed_direction(${1:a_speed}, ${2:a_direction}, ${3:b_speed}, ${4:b_direction})" },
+		{ "kind": 1, "label": "new_servo", "detail": "", "documentation": "Create a new servo", "insertText": "new_servo(${1:pin_num})" },
+		{ "kind": 1, "label": "set_angle", "detail": "", "documentation": "Set servo angle", "insertText": "set_angle(${1:servo}, ${2:angle})" }
+	],
+
+	"Pins" : [
+		{ "kind": 1, "label": "digital_read", "detail": "", "documentation": "Read a digital (True/False) value from a pin", "insertText": "digital_read(${1:pin_num})" },
+		{ "kind": 1, "label": "analog_read", "detail": "", "documentation": "Read an analog (0-1023) value from a pin", "insertText": "analog_read(${1:pin_num})" }
+	],
+
+	"Remote" : [
+		{ "kind": 1, "label": "read_remote", "detail": "", "documentation": "Read a value from the remote sensor", "insertText": "read_remote(${1:pin_num})" },
+		{ "kind": 1, "label": "map_remote", "detail": "", "documentation": "Translate a remote sensor value to a string (e.g. \"Up\")", "insertText": "map_remote(Remote.read_remote(${1:pin_num}))" },
+		{ "kind": 1, "label": "set_mode", "detail": "", "documentation": "Register a key (e.g. \"Up\") with a mode", "insertText": "set_mode(${1:key}, ${2:function}, ${3:repeat_forever})" },
+		{ "kind": 1, "label": "run", "detail": "", "documentation": "Check for key and run function", "insertText": "run(${1:pin_num})" }
+	],
+
+	"Sensors" : [
+		{ "kind": 1, "label": "new_ultrasonic_sensor", "detail": "", "documentation": "Create a new ultrasonic sensor", "insertText": "new_ultrasonic_sensor(${1:trigger}, ${2:echo_pin})" },
+		{ "kind": 1, "label": "distance", "detail": "", "documentation": "Read the distance using the sensor", "insertText": "distance(${1:sensor})" }
+	],
+
+	"Serial" : [
+		{ "kind": 1, "label": "print", "detail": "", "documentation": "Print the specified string", "insertText": "print(${1:string_in})" }
+	],
+
+	"Sound" : [
+		{ "kind": 1, "label": "play_tone", "detail": "", "documentation": "Play a tone", "insertText": "play_tone(${1:pin_num}, ${2:frequency})" },
+		{ "kind": 1, "label": "stop_tone", "detail": "", "documentation": "Stop playing a tone", "insertText": "stop_tone(${1:pin_num})" },
+		{ "kind": 1, "label": "play_tone_duration", "detail": "", "documentation": "Play a tone for a certain duration", "insertText": "play_tone_duration(${1:pin_num}, ${2:frequency}, ${3:duration})" }
+	],
+
+	"Time" : [
+		{ "kind": 1, "label": "delay", "detail": "", "documentation": "Pause the program for the specified time", "insertText": "delay(${1:ms})" }
+	],
+
+	"random" : [
+		{ "kind": 1, "label": "randint", "detail": "", "documentation": "Generate a random number in the specified range", "insertText": "randint(${1:min}, ${2:max})" }
+	]
+
+}
+
+

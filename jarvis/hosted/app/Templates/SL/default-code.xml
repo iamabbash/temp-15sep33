@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <block type="mood" id="#:pzj),xGL?nn!3OQSP-" deletable="false" movable="false" x="20" y="20">
+    <field name="index">1</field>
+    <field name="mood">Happy Sad Angry</field>
+    <statement name="lights">
+      <block type="speed" id="TQ1hSO5$41zexaX#?KCO" deletable="false" movable="false">
+        <field name="speed">fast</field>
+      </block>
+    </statement>
+    <statement name="music">
+      <block type="speed2" id="*u2]VbijBc!QPI=M*OGc" deletable="false" movable="false">
+        <field name="speed">slow</field>
+      </block>
+    </statement>
+  </block>
+  <block type="mood" id="$1~?1;P!=2/|3P,DWF4(" deletable="false" movable="false" x="400" y="20">
+    <field name="index">2</field>
+    <field name="mood">Happy Sad Angry</field>
+    <statement name="lights">
+      <block type="speed" id="~mqn{%)7rQ!pR1SgJKh]" deletable="false" movable="false">
+        <field name="speed">slow</field>
+      </block>
+    </statement>
+    <statement name="music">
+      <block type="speed2" id="18sZXJ/k+Oxz.MVW~z}U" deletable="false" movable="false">
+        <field name="speed">slow</field>
+      </block>
+    </statement>
+  </block>
+  <block type="mood" id="}X=-4KJA?GhE3UwcO)r2" deletable="false" movable="false" x="800" y="20">
+    <field name="index">3</field>
+    <field name="mood">Happy Sad Angry</field>
+    <statement name="lights">
+      <block type="speed" id="GH!5ba5=H|B})/``%P!T" deletable="false" movable="false">
+        <field name="speed">slow</field>
+      </block>
+    </statement>
+    <statement name="music">
+      <block type="speed2" id="%K+?})pbA+R:]$qE-v1/" deletable="false" movable="false">
+        <field name="speed">slow</field>
+      </block>
+    </statement>
+  </block>
+</xml>

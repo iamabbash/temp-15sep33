@@ -1,0 +1,19 @@
+# .ebignore
+backend/node_modules
+database/
+storage/
+test/
+
+# exclude misc files
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.hex
+
+# ebs files
+.elasticbeanstalk/*
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml

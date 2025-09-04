@@ -1,0 +1,46 @@
+
+.curriculum-embedded-video-preview {
+    cursor: pointer;
+    width: 150px;
+    border: 3px solid rgba(0,0,0,0);
+    border-radius: 5px;
+    position: relative;
+    height:fit-content;
+}
+
+.curriculum-embedded-video-preview:hover {
+    border: 3px solid rgb(220,220,220);
+}
+
+.curriculum-embedded-video-preview-img {
+    border: 1px solid rgba(240,240,240,0);
+    border-radius: 5px;
+    display: block;
+    width:100%;
+    object-fit: cover;
+}
+
+.scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent black layer */
+  }
+
+.curriculum-embedded-video-preview-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Adjust to fit the container */
+    opacity: 1; /* Adjust transparency */
+}
+
+.curriculum-embedded-video-preview:hover .scrim {
+    background: rgba(0, 0, 0, 0.25);
+}

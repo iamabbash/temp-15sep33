@@ -1,0 +1,33 @@
+/**
+ * #C11B17 Red
+ * #F79521 Orange
+ * #FFDB01 Yellow
+ * #00AEEF Cyan Blue
+ * #33578B Blue
+ * #5079BE Blue Ghost
+ * #0000ff blue
+ * #3AB54A Green
+ * #FFFFFF White
+ * #F0F0F0 Almost White
+ * #999999 Gray
+ * #444444 Dark Grey
+ * var(--black-color) Black
+**/
+
+:root {
+	--base-color: rgb(51, 87, 139);
+	--bg-color: rgb(242, 245, 249);
+	--secondary-color: rgb(247, 149, 33);
+	--tile-color: rgb(65, 106, 168);
+	--orange-color: rgb(244, 118, 33);
+	--red-color: rgb(192, 25, 22);
+	--grey-color: rgb(153, 153, 153);
+	--black-color: rgb(0, 0, 0);
+	--dark-grey: rgb(68, 68, 68);
+	--white-color: rgb(255, 255, 255);
+	--cyan-blue: rgb(0, 174, 239);
+	--green-color: rgb(58, 181, 74);
+	--almost-white: rgb(240, 240, 240);
+	--link-blue: rgb(0, 0, 255);
+	--shadow-color: rgba(0, 0, 0, 0.1);
+}

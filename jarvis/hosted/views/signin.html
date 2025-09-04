@@ -1,0 +1,110 @@
+<!doctype HTML>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>TinkRworks | Sign In</title>
+
+	<meta property="keywords"
+		content="tinkrworks,tinkrcode,tinkrer,science,technology,art,coding,blocks,STEM,educators,hands-on,learning,schools,sign-in,tinkercode,tinkerworks,tinker" />
+	<meta property="description"
+		content="TinkRcode is a cloud-based coding platform developed by TinkRworks. Transforming learners to innovators.">
+
+	<meta property="og:site_name" content="TinkRcode" />
+	<meta property="og:title" content="TinkRcode" />
+	<meta property="og:url" content="https://tinkrcode.com/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:description"
+		content="TinkRworks is a K-8 STEAM education provider focused on transforming learners to innovators.  Delivering hands-on, project-based STEAM kits to schools, organizations and consumers." />
+	<meta property="og:image"
+		content="http://static1.squarespace.com/static/5bc634b229f2cc38d7818d75/t/5bd9d97d40ec9a47eca42b62/1541003655046/website_logo.png?format=1500w" />
+	<meta property="og:image:width" content="1500" />
+	<meta property="og:image:height" content="393" />
+	<meta itemprop="name" content="TinkRcode" />
+	<meta itemprop="url" content="https://tinkrcode.com/" />
+	<meta itemprop="description"
+		content="TinkRworks is a K-8 STEAM education provider focused on transforming learners to innovators.  Delivering hands-on, project-based STEAM kits to schools, organizations and consumers." />
+	<meta itemprop="thumbnailUrl"
+		content="http://static1.squarespace.com/static/5bc634b229f2cc38d7818d75/t/5bd9d97d40ec9a47eca42b62/1541003655046/website_logo.png?format=1500w" />
+
+	<meta name="robots" content="all" />
+
+	<link rel="stylesheet" href="/res/pure.css">
+	<link rel="stylesheet" href="/res/common.css">
+	<link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+		rel="stylesheet">
+</head>
+
+<body>
+	<div id="global-topbar"></div>
+	<div id="lang-dropdown"></div>
+
+	<div id="framing">
+		<div id="content" class="width-440p">
+			<h1 id="translatekey" class="bold" data-langkey="ACCOUNT_SIGN_IN"></h1>
+			<form action="/postsignin/{{{org_code}}}" method="post" class="pure-form pure-form-aligned">
+				<fieldset>
+					<div class="pure-control-group">
+						<label id="translatekey" data-langkey="ORGANIZATION" for="user"></label>
+						<input class="pure-input-1-2 textentry" id="organization" type="text" placeholder="ORGANIZATION"
+							name="organization" value="{{org_name}}" {{readonly_flag}}>
+					</div>
+
+					<div class="pure-control-group">
+						<label id="translatekey" data-langkey="ACCOUNT" for="user"></label>
+						<input class="pure-input-1-2 textentry" id="user" type="text" placeholder="ACCOUNT"
+							name="username">
+					</div>
+
+					<div class="pure-control-group">
+						<label id="translatekey" data-langkey="PASSWORD" for="pw"></label>
+						<input class="pure-input-1-2 textentry" id="pw" type="password" placeholder="PASSWORD"
+							name="password">
+					</div>
+					<div class="centered" style="margin-top: 16px">
+						<button id="translatekey" data-langkey="SIGN_IN" type="submit"
+							class="pure-button pure-button-secondary"></button>
+					</div>
+					<!--
+            <div class="centered" style="margin-top: 16px">
+              <a class="reset" href="/request_password_reset">Forgot Password?</a>
+            </div>
+          -->
+				</fieldset>
+			</form>
+			<div id="translatekey" name="incorrect-signin" class="incorrect-signin-hidden"></div>
+			<!-- <div class="centered" style="margin-top: 16px;">
+        <hr />
+        <a class="menu-item" href="/code" id="translatekey" data-langkey="USE_A_CODE"></a>
+      </div> -->
+		</div>
+		<div class="switch-msg">
+			<a href="/code" id="translatekey" data-langkey="STUDENT_SIGN_IN"></a>
+		</div>
+	</div>
+
+	<script>
+		// Error message will be assigned through codes to support multilingual
+		var errorMessageDiv = document.getElementsByName("incorrect-signin")[0];
+		var errorMessages = {
+			"#incorrect": "ERROR_INCORRECT",
+			"#org": "ERROR_ORG",
+			"#account": "ERROR_ACCOUNT",
+			"#password": "ERROR_PASSWORD"
+		};
+
+		// hash from url will be matched with error codes to display error message
+		var hash = window.location.hash;
+		if (hash) {
+			errorMessageDiv.dataset.langkey = errorMessages[hash] ? errorMessages[hash] : hash.replace('#', "");
+			errorMessageDiv.className = "incorrect-signin-shown";
+		}
+	</script>
+
+	<script src="/app/spiderman.js"></script>
+	<script type="text/javascript" src="/js/constants.js"></script>
+</body>
+
+</html>

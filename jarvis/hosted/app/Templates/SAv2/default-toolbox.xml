@@ -1,0 +1,62 @@
+<xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display: none">
+
+<!--
+  <block type="art_electric">
+  </block>
+-->
+  <block type="light_strip">
+    <field name="NAME">blink</field>
+    <value name="light 1">
+      <block type="color_pluggable">
+        <field name="NAME">#ff0000</field>
+        <field name="NAME">0</field>
+        <field name="NAME">0</field>
+        <field name="NAME">0</field>
+      </block>
+    </value>
+    <value name="light 2">
+      <block type="color_pluggable">
+        <field name="NAME">#ff0000</field>
+        <field name="NAME">0</field>
+        <field name="NAME">0</field>
+        <field name="NAME">0</field>
+      </block>
+    </value>
+    <value name="light 3">
+      <block type="color_pluggable">
+        <field name="NAME">#ff0000</field>
+        <field name="NAME">0</field>
+        <field name="NAME">0</field>
+        <field name="NAME">0</field>
+      </block>
+    </value>
+  </block>
+
+  <block type="sounds">
+    <value name="sound 1">
+      <block type="sound">
+        <field name="NAME">0</field>
+      </block>
+    </value>
+    <value name="sound 2">
+      <block type="sound">
+        <field name="NAME">0</field>
+      </block>
+    </value>
+    <value name="sound 3">
+      <block type="sound">
+        <field name="NAME">0</field>
+      </block>
+    </value>
+  </block>
+
+  <block type="sensor">
+  </block>
+<!--
+  <block type="color_pluggable">
+  </block>
+  <block type="sound">
+  </block>
+-->
+
+</xml>

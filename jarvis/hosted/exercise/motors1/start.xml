@@ -1,0 +1,28 @@
+<xml>
+  <block type="main" deletable="false">
+    <statement name="setup">
+      <block type="DC_MOTOR:DC_MOTORS_SETUP">
+        <value name="0">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+        <value name="1">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+        <value name="2">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+        <value name="3">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>

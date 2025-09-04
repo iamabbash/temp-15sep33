@@ -1,0 +1,384 @@
+<!doctype HTML>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TinkRcode</title>
+
+  <!-- dependencies -->
+  <!--<script src="js/require.js"></script>-->
+  <script src="js/blockly_compressed.js"></script>
+  <script src="js/en.js"></script>
+
+  <script src="exercise/blocks_en.js" id="localization-json"></script>
+
+  <script type="text/xmldata" id="toolbox-xml">
+<xml>
+  <category colour="#F7941F" name="If">
+    <block type="if"/>
+
+    <block type="else-if"/>
+
+    <block type="else"/>
+
+    <sep gap="48"/>
+
+    <block type="switch">
+      <statement name="cases">
+        <block type="switch-case">
+          <next>
+            <block type="switch-case">
+              <next>
+                <block type="switch-default"/>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <block type="switch-case"/>
+
+    <block type="switch-default"/>
+
+  </category>
+  <category colour="#39B54A" name="Loops">
+    <block type="while"/>
+
+    <block type="for">
+      <value name="start"><block type="integer"/></value>
+      <value name="end"><block type="integer"/></value>
+    </block>
+
+    <block type="get">
+      <field name="name">i</field>
+    </block>
+
+    <block type="break"/>
+
+    <block type="continue"/>
+
+  </category>
+
+  <category colour="#FFDB01" name="Logic">
+    <block type="bool">
+      <field name="value">1</field>
+    </block>
+    <block type="bool">
+      <field name="value">0</field>
+    </block>
+    <block type="condition">
+      <field name="op">0</field>
+    </block>
+    <block type="condition">
+      <field name="op">1</field>
+    </block>
+    <block type="not"/>
+    <block type="equality">
+      <field name="op">0</field>
+    </block>
+
+    <block type="compare">
+      <field name="op">1</field>
+    </block>
+    <block type="compare">
+      <field name="op">0</field>
+    </block>
+  </category>
+
+  <category colour="#C11B17" name="Math">
+    <block type="integer"/>
+    <block type="arithmetic">
+      <field name="op">0</field>
+    </block>
+    <block type="arithmetic">
+      <field name="op">1</field>
+    </block>
+    <block type="arithmetic">
+      <field name="op">2</field>
+    </block>
+    <block type="arithmetic">
+      <field name="op">3</field>
+    </block>
+
+    <block type="BUILTIN:RANDOM"/>
+    <block type="BUILTIN:MIN"/>
+    <block type="BUILTIN:MAX"/>
+    <block type="BUILTIN:ABS"/>
+  </category>
+
+  <category colour="#204080" custom="VARIABLES" name="Variables"/>
+
+  <category colour="#3CB2FF" name="Subroutines">
+    <block type="parameter"/>
+    <block type="subroutine"/>
+    <block type="return-void"/>
+    <block type="function"/>
+    <block type="return-value"/>
+    <block type="argument"/>
+    <block type="subroutine-call"/>
+    <block type="function-call"/>
+
+    <sep gap="48"/>
+
+    <block type="thread"/>
+  </category>
+
+  <category colour="#F7941F" name="TinkRbot">
+
+    <block type="DC_MOTOR:DC_MOTORS_SETUP">
+      <value name="0">
+        <block type="digital-pin">
+          <field name="value">10</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="digital-pin">
+          <field name="value">12</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="digital-pin">
+          <field name="value">11</field>
+        </block>
+      </value>
+      <value name="3">
+        <block type="digital-pin">
+          <field name="value">13</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="set">
+      <field name="name">sensor</field>
+      <value name="value">
+        <block type="ULTRASONIC:NEW_ULTRASONIC_SENSOR">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">7</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="digital-pin">
+              <field name="value">8</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="set">
+      <field name="name">lights</field>
+      <value name="value">
+        <block type="RGBLED:NEW_LIGHT_STRAND">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">9</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="integer">
+              <field name="value">5</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="set">
+      <field name="name">ir</field>
+      <value name="value">
+        <block type="IR_REMOTE:READ_REMOTE">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">2</field>
+            </block>
+          </value>
+        </block>
+      </value>
+      <next>
+        <block type="switch">
+          <value name="value">
+            <block type="get">
+              <field name="name">ir</field>
+            </block>
+          </value>
+          <statement name="cases">
+            <block type="switch-case">
+              <value name="value">
+                <block type="IR_REMOTE:IR_COMMAND">
+                  <field name="value">0</field>
+                </block>
+              </value>
+              <next>
+                <block type="switch-case">
+                  <value name="value">
+                    <block type="IR_REMOTE:IR_COMMAND">
+                      <field name="value">1</field>
+                    </block>
+                  </value>
+                  <next>
+                    <block type="switch-case">
+                      <value name="value">
+                        <block type="IR_REMOTE:IR_COMMAND">
+                          <field name="value">2</field>
+                        </block>
+                      </value>
+                      <next>
+                        <block type="switch-case">
+                          <value name="value">
+                            <block type="IR_REMOTE:IR_COMMAND">
+                              <field name="value">3</field>
+                            </block>
+                          </value>
+                          <next>
+                            <block type="switch-case">
+                              <value name="value">
+                                <block type="IR_REMOTE:IR_COMMAND">
+                                  <field name="value">4</field>
+                                </block>
+                              </value>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </next>
+    </block>
+
+    <block type="DC_MOTOR:DC_MOTORS_SPEED_STEERING">
+      <value name="0">
+        <block type="integer">
+          <field name="value">150</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+
+  </category>
+</xml>
+  </script>
+  <script type="text/xmldata" id="sandbox-start">
+<xml>
+  <block type="main" deletable="false">
+    <statement name="setup">
+      <block type="DC_MOTOR:DC_MOTORS_SETUP">
+        <value name="0">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+        <value name="1">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+        <value name="2">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+        <value name="3">
+          <block type="digital-pin">
+            <field name="value">2</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>
+  </script>
+  <script type="text/xmldata" id="sandbox-goal">
+<xml>
+  <block type="main">
+    <statement name="setup">
+      <block type="DC_MOTOR:DC_MOTORS_SETUP">
+        <value name="0">
+          <block type="digital-pin">
+            <field name="value">10</field>
+          </block>
+        </value>
+        <value name="1">
+          <block type="digital-pin">
+            <field name="value">12</field>
+          </block>
+        </value>
+        <value name="2">
+          <block type="digital-pin">
+            <field name="value">11</field>
+          </block>
+        </value>
+        <value name="3">
+          <block type="digital-pin">
+            <field name="value">13</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+</xml>
+  </script>
+
+  <link rel="stylesheet" type="text/css" href="res/style.css">
+  <style>
+    #logo {
+      user-select: none;
+      position: absolute;
+      bottom: 50px;
+      left: 150px;
+    }
+
+    #logo-img {
+      margin-left: -50px;
+      margin-bottom: 10px;
+    }
+
+    #notification {
+      visibility: hidden;
+      user-select: none;
+      position: absolute;
+      right: 20px;
+      top: 260px;
+      width: 260px;
+      height: 68px;
+      background-color: rgba(255, 255, 255, 1.0);
+      border: 1px solid black;
+      border-radius: 4px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div id="site-container">
+    
+      <div id="block-area"></div>
+    
+    <div id="notification">
+      <div style="position: absolute; top: 10px; left: 10px;">
+        <img src="res/warning.png" width="50px"/>
+      </div>
+      <div id="notification-text" style="margin-left: 80px; margin-top: 22px;">
+        Error uploading.
+      </div>
+    </div>
+  </div>
+  <span id="tooltiptext"></span>
+  <!-- app code -->
+  <script src="app/hulk.js"></script>
+  <script src="app/banner.js"></script>
+  <script>
+    // run webapp
+    TinkRcodeSite.sandbox();
+  </script>
+</body>
+</html>

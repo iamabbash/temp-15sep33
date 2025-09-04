@@ -1,0 +1,1149 @@
+<xml>
+  <category colour="#F7941F" name="If">
+    <block type="if"/>
+
+    <block type="else-if"/>
+
+    <block type="else"/>
+
+    <sep gap="48"/>
+
+    <block type="switch">
+      <statement name="cases">
+        <block type="switch-case">
+          <next>
+            <block type="switch-case">
+              <next>
+                <block type="switch-default"/>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <block type="switch-case"/>
+
+    <block type="switch-default"/>
+
+  </category>
+  <category colour="#39B54A" name="Loops">
+    <block type="while"/>
+
+    <block type="for">
+      <value name="start"><block type="integer"/></value>
+      <value name="end"><block type="integer"/></value>
+    </block>
+
+    <block type="get">
+      <field name="name">i</field>
+    </block>
+
+    <block type="break"/>
+
+    <block type="continue"/>
+
+  </category>
+
+  <category colour="#FFDB01" name="Logic">
+    <block type="bool">
+      <field name="value">1</field>
+    </block>
+    <block type="bool">
+      <field name="value">0</field>
+    </block>
+    <block type="condition">
+      <field name="op">0</field>
+    </block>
+    <block type="condition">
+      <field name="op">1</field>
+    </block>
+    <block type="not"/>
+    <block type="equality">
+      <field name="op">0</field>
+    </block>
+<!-- !=
+    <block type="equality">
+      <field name="op">1</field>
+    </block>
+-->
+    <block type="compare">
+      <field name="op">1</field>
+    </block>
+    <block type="compare">
+      <field name="op">0</field>
+    </block>
+  </category>
+
+  <category colour="#C11B17" name="Math">
+    <block type="integer"/>
+    <block type="binary"/>
+    <block type="arithmetic">
+      <field name="op">0</field>
+    </block>
+    <block type="arithmetic">
+      <field name="op">1</field>
+    </block>
+    <block type="arithmetic">
+      <field name="op">2</field>
+    </block>
+    <block type="arithmetic">
+      <field name="op">3</field>
+    </block>
+<!-- mod
+    <block type="arithmetic">
+      <field name="op">4</field>
+    </block>
+-->
+    <block type="BUILTIN:RANDOM"/>
+    <block type="BUILTIN:MIN"/>
+    <block type="BUILTIN:MAX"/>
+    <block type="BUILTIN:ABS"/>
+  </category>
+
+  <category colour="#204080" custom="VARIABLES" name="Variables"/>
+
+  <category colour="#3CB2FF" name="Subroutines">
+
+    <block type="sub-call" />
+
+    <block type="sub-def">
+      <field name="name">subroutine name</field>
+    </block>
+
+    <block type="return-void"/>
+
+    <block type="get"><field name="name">argument</field></block>
+
+    <sep gap="48"/>
+
+    <block type="func-call" />
+
+    <block type="func-def">
+      <field name="name">function name</field>
+    </block>
+
+    <block type="return-value"/>
+
+
+    <!-- Legacy Function Blocks -->
+    <!--
+      <sep gap="48"/>
+      <block type="parameter"/>
+      <block type="subroutine"/>
+      <block type="return-void"/>
+      <block type="function"/>
+
+      <block type="argument"/>
+      <block type="subroutine-call"/>
+      <block type="function-call"/>
+    -->
+
+    <sep gap="48"/>
+
+    <block type="thread"/>
+  </category>
+
+  <sep/>
+
+  <category colour="#39B54A" name="Pins">
+    <block type="BUILTIN:PIN_MODE">
+      <value name="1">
+        <block type="digital-pin"/>
+      </value>
+    </block>
+    <block type="BUILTIN:DIGITAL_READ">
+      <value name="0">
+        <block type="digital-pin"/>
+      </value>
+    </block>
+    <block type="BUILTIN:DIGITAL_WRITE">
+      <value name="0">
+        <block type="digital-pin"/>
+      </value>
+      <value name="1">
+        <block type="digital-bool"/>
+      </value>
+    </block>
+    <block type="BUILTIN:ANALOG_READ">
+      <value name="0">
+        <block type="analog-pin"/>
+      </value>
+    </block>
+    <block type="EXTENDED:invert_analog_read" inline="true">
+      <value name="0">
+        <block type="analog-pin"/>
+      </value>
+    </block>
+    <block type="BUILTIN:ANALOG_WRITE">
+      <value name="0">
+        <block type="analog-pin"/>
+      </value>
+      <value name="1">
+        <block type="integer"/>
+      </value>
+    </block>
+    <block type="digital-pin"/>
+    <block type="analog-pin"/>
+    <block type="digital-bool">
+      <field name="value">1</field>
+    </block>
+    <block type="digital-bool">
+      <field name="value">0</field>
+    </block>
+  </category>
+  <category colour="#5571A7" name="Time">
+    <block type="BUILTIN:DELAY">
+      <value name="0">
+        <block type="integer">
+          <field name="value">1000</field>
+        </block>
+      </value>
+    </block>
+    <block type="BUILTIN:TIME"/>
+  </category>
+
+  <category colour="#009444" name="Serial Print">
+    <block type="comment">
+      <field name="text">Comment</field>
+    </block>
+
+    <block type="string"/>
+    <block type="BUILTIN:PRINT_STRING">
+      <value name="0">
+        <block type="string">
+          <field name="value">Hello, World!</field>
+        </block>
+      </value>
+    </block>
+    <block type="BUILTIN:PRINT_NUMBER">
+      <value name="0">
+        <block type="integer"/>
+      </value>
+    </block>
+    <block type="EXTENDED:PRINT_BOOLEAN"></block>
+<!-- concat, num2str -->
+    <block type="STRING:CONCATENATE">
+      <value name="0">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+      <value name="1">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+    </block>
+
+    <block type="STRING:NUMBER_TO_STRING"/>
+
+    <block type="EXTENDED:BOOLEAN_TO_STRING"/>
+
+    <block type="morse-code"><field name="value">--..</field></block>
+
+    <block type="EXTENDED:MORSE_CODE_FROM_STRING"/>
+
+    <block type="STRING:STRLEN" />
+
+    <block type="STRING:STRING_EQUALS" />
+
+    <block type="STRING:SUBSTR">
+      <value name="0">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="integer">
+          <field name="value">1</field>
+        </block>
+      </value>
+    </block>
+
+  </category>
+  <sep/>
+  <category colour="190" name="Lights">
+    <block type="set">
+      <field name="name">lights</field>
+      <value name="value">
+        <block type="RGBLED:NEW_LIGHT_STRAND">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">9</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="integer">
+              <field name="value">5</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block type="RGBLED:SET_LIGHT_COLOR">
+      <value name="0">
+        <block type="get">
+          <field name="name">lights</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+	  <value name="2">
+		<block type="RGBLED:COLOR">
+			  <value name="0">
+				<block type="integer">
+				  <field name="value">0</field>
+				</block>
+			  </value>
+			<value name="1">
+				<block type="integer">
+				<field name="value">0</field>
+				</block>
+			</value>
+			<value name="2">
+				<block type="integer">
+					<field name="value">0</field>
+				</block>
+			</value>
+		</block>
+	  </value>
+    </block>
+    <block type="RGBLED:SET_MULTIPLE_LIGHTS">
+      <value name="0">
+        <block type="get">
+          <field name="name">lights</field>
+        </block>
+      </value>
+	  <value name="1">
+		<block type="RGBLED:COLOR">
+			  <value name="0">
+				<block type="integer">
+				  <field name="value">0</field>
+				</block>
+			  </value>
+			<value name="1">
+				<block type="integer">
+				<field name="value">0</field>
+				</block>
+			</value>
+			<value name="2">
+				<block type="integer">
+					<field name="value">0</field>
+				</block>
+			</value>
+		</block>
+	  </value>
+	  <value name="2">
+		<block type="integer">
+          <field name="value">0</field>
+        </block>
+	  </value>
+	  <value name="3">
+		<block type="integer">
+          <field name="value">0</field>
+        </block>
+	  </value>
+    </block>
+    <block type="RGBLED:CLEAR_ALL">
+      <value name="0">
+        <block type="get">
+          <field name="name">lights</field>
+        </block>
+      </value>
+    </block>
+    <block type="RGBLED:COLOR">
+      <value name="0">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+    <!--<block type="color-picker"></block>-->
+  </category>
+  <category colour="230" name="Sound">
+
+    <block type="TONES:PLAY_TONE">
+      <value name="1">
+        <block type="integer">
+          <field name="value">880</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="TONES:STOP_TONE"/>
+
+    <block type="EXTENDED:PLAY_TONE_DURATION"/>
+
+    <sep gap="48"/>
+
+    <block type="set">
+      <field name="name">mp3</field>
+      <value name="value">
+        <block type="DFPLAYER:NEW_MP3_PLAYER">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">7</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="digital-pin">
+              <field name="value">4</field>
+            </block>
+          </value>
+          <value name="2">
+            <block type="digital-pin">
+              <field name="value">5</field>
+            </block>
+          </value>
+          <value name="3">
+            <block type="integer">
+              <field name="value">20</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block type="DFPLAYER:PLAY_MP3">
+      <value name="0">
+        <block type="get">
+          <field name="name">mp3</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+    <block type="DFPLAYER:PLAY_NEXT">
+      <value name="0">
+        <block type="get">
+          <field name="name">mp3</field>
+        </block>
+      </value>
+    </block>
+    <block type="DFPLAYER:IS_PLAYING">
+      <value name="0">
+        <block type="get">
+          <field name="name">mp3</field>
+        </block>
+      </value>
+    </block>
+    <block type="DFPLAYER:SET_VOLUME">
+      <value name="0">
+        <block type="get">
+          <field name="name">mp3</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">20</field>
+        </block>
+      </value>
+    </block>
+    <block type="DFPLAYER:STOP_PLAYING">
+      <value name="0">
+        <block type="get">
+          <field name="name">mp3</field>
+        </block>
+      </value>
+    </block>
+  </category>
+  <category colour="270" name="Sensors">
+
+    <block type="set">
+      <field name="name">sensor</field>
+      <value name="value">
+        <block type="ULTRASONIC:NEW_ULTRASONIC_SENSOR">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">7</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="digital-pin">
+              <field name="value">8</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="ULTRASONIC:ULTRASONIC_DISTANCE_CM">
+      <value name="0">
+        <block type="get">
+          <field name="name">sensor</field>
+        </block>
+      </value>
+    </block>
+  </category>
+  <category colour="310" name="Servo">
+    <block type="set">
+      <field name="name">servo</field>
+      <value name="value">
+        <block type="SERVO_MOTOR:NEW_SERVO_MOTOR">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">9</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block type="SERVO_MOTOR:WRITE_SERVO">
+      <value name="0">
+        <block type="get">
+          <field name="name">servo</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">90</field>
+        </block>
+      </value>
+    </block>
+    <block type="SERVO_MOTOR:ATTACH_SERVO">
+      <value name="0">
+        <block type="get">
+          <field name="name">servo</field>
+        </block>
+      </value>
+    </block>
+    <block type="SERVO_MOTOR:DETACH_SERVO">
+      <value name="0">
+        <block type="get">
+          <field name="name">servo</field>
+        </block>
+      </value>
+    </block>
+  </category>
+<!-- old motors -->
+<category colour="350" name="Motors">
+  <block type="DC_MOTOR:DC_MOTORS_SETUP">
+    <value name="0">
+      <block type="digital-pin">
+        <field name="value">10</field>
+      </block>
+    </value>
+    <value name="1">
+      <block type="digital-pin">
+        <field name="value">12</field>
+      </block>
+    </value>
+    <value name="2">
+      <block type="digital-pin">
+        <field name="value">11</field>
+      </block>
+    </value>
+    <value name="3">
+      <block type="digital-pin">
+        <field name="value">13</field>
+      </block>
+    </value>
+  </block>
+  <block type="DC_MOTOR:DC_MOTORS_SPEED_DIR">
+    <value name="0">
+      <block type="integer">
+        <field name="value">0</field>
+      </block>
+    </value>
+    <value name="1">
+      <block type="integer">
+        <field name="value">0</field>
+      </block>
+    </value>
+    <value name="2">
+      <block type="integer">
+        <field name="value">0</field>
+      </block>
+    </value>
+    <value name="3">
+      <block type="integer">
+        <field name="value">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="DC_MOTOR:DC_MOTORS_SPEED_STEERING">
+    <value name="0">
+      <block type="integer">
+        <field name="value">0</field>
+      </block>
+    </value>
+    <value name="1">
+      <block type="integer">
+        <field name="value">0</field>
+      </block>
+    </value>
+  </block>
+</category>
+<!-- new motors
+  <category colour="350" name="Motors">
+
+    <block type="set">
+      <field name="name">motors</field>
+      <value name="value">
+        <block type="DC_MOTOR:DC_MOTORS_SETUP_NEW">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">10</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="digital-pin">
+              <field name="value">12</field>
+            </block>
+          </value>
+          <value name="2">
+            <block type="digital-pin">
+              <field name="value">11</field>
+            </block>
+          </value>
+          <value name="3">
+            <block type="digital-pin">
+              <field name="value">13</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="DC_MOTOR:DC_MOTORS_SPEED_STEERING_NEW">
+      <value name="0">
+        <block type="get">
+          <field name="name">motors</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="DC_MOTOR:DC_MOTORS_VELOCITY_NEW">
+      <value name="0">
+        <block type="get">
+          <field name="name">motors</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+  </category>
+-->
+
+  <category colour="#222222" name="Remote">
+    <block type="set">
+      <field name="name">ir</field>
+      <value name="value">
+        <block type="IR_REMOTE:READ_REMOTE">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">2</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="get">
+      <field name="name">ir</field>
+    </block>
+
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">0</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">1</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">2</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">3</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">4</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">8</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">9</field>
+    </block>
+    <block type="IR_REMOTE:IR_COMMAND">
+      <field name="value">10</field>
+    </block>
+  </category>
+<!-- -->
+  <category colour="#aaaaaa" name="Weather">
+
+    <block type="set">
+      <field name="name">climate</field>
+      <value name="value">
+        <block type="CLIMATE:NEW_CLIMATE_SENSOR">
+          <value name="0">
+            <block type="integer">
+              <field name="value">600</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="integer">
+              <field name="value">3</field>
+            </block>
+          </value>
+          <value name="2">
+            <block type="integer">
+              <field name="value">24</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="CLIMATE:UPDATE_LOG">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="CLIMATE:READ_TEMPERATURE_C">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+    <block type="CLIMATE:READ_TEMPERATURE_F">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+    <block type="CLIMATE:READ_HUMIDITY">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+    <block type="CLIMATE:READ_PRESSURE_HPA">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="CLIMATE:READ_DEW_POINT_C">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="CLIMATE:GET_LOG_TREND">
+      <field name="0">0</field>
+      <value name="1">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="CLIMATE:GET_LOG_ENTRY">
+      <field name="0">0</field>
+      <value name="1">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="CLIMATE:GET_LOG_TIME_PAST">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+
+
+    <block type="CLIMATE:NUM_JOURNAL_ENTRIES">
+      <value name="0">
+        <block type="get">
+          <field name="name">climate</field>
+        </block>
+      </value>
+    </block>
+
+  </category>
+
+<!--  -->
+  <category colour="110" name="Display">
+    <block type="set">
+      <field name="name">lcd</field>
+      <value name="value">
+        <block type="TEXT_LCD:NEW_TEXT_LCD">
+          <value name="0">
+            <block type="integer">
+              <field name="value">4</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="integer">
+              <field name="value">20</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block type="TEXT_LCD:TEXT_DISPLAY_LINE">
+      <value name="0">
+        <block type="get">
+          <field name="name">lcd</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">1</field>
+        </block>
+      </value>
+      <value name="2">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+    </block>
+    <block type="TEXT_LCD:TEXT_DISPLAY_2_LINES">
+      <value name="0">
+        <block type="get">
+          <field name="name">lcd</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+      <value name="2">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+    </block>
+    <block type="TEXT_LCD:TEXT_DISPLAY_4_LINES">
+      <value name="0">
+        <block type="get">
+          <field name="name">lcd</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+      <value name="2">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+      <value name="3">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+      <value name="4">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+    </block>
+    <block type="TEXT_LCD:CLEAR_LINE">
+      <value name="0">
+        <block type="get">
+          <field name="name">lcd</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">1</field>
+        </block>
+      </value>
+    </block>
+    <block type="TEXT_LCD:CLEAR_ALL_LINES">
+      <value name="0">
+        <block type="get">
+          <field name="name">lcd</field>
+        </block>
+      </value>
+    </block>
+
+    <sep gap="48"/>
+
+    <block type="set">
+      <field name="name">display</field>
+      <value name="value">
+        <block type="LED_MATRIX:NEW_8X8_MATRIX">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">3</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="integer">
+              <field name="value">0</field>
+            </block>
+          </value>
+        </block>
+      </value>
+
+    </block>
+    <block type="LED_MATRIX:SET_MATRIX">
+      <value name="0">
+        <block type="get">
+          <field name="name">display</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="binary" />
+      </value>
+      <value name="2">
+        <block type="binary" />
+      </value>
+      <value name="3">
+        <block type="binary" />
+      </value>
+      <value name="4">
+        <block type="binary" />
+      </value>
+      <value name="5">
+        <block type="binary" />
+      </value>
+      <value name="6">
+        <block type="binary" />
+      </value>
+      <value name="7">
+        <block type="binary" />
+      </value>
+      <value name="8">
+        <block type="binary" />
+      </value>
+    </block>
+
+    <block type="LED_MATRIX:SHIFT_MATRIX">
+      <field name="0">0</field>
+      <value name="1">
+        <block type="get">
+          <field name="name">display</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="LED_MATRIX:PRINT">
+      <value name="0">
+        <block type="get">
+          <field name="name">display</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+    </block>
+
+  </category>
+<!-- -->
+
+  <category colour="#5571A7" name="Controls">
+    <block type="set">
+      <field name="name">dial</field>
+      <value name="value">
+        <block type="BASIC:NEW_DIAL">
+          <value name="0">
+            <block type="digital-pin">
+              <field name="value">2</field>
+            </block>
+          </value>
+          <value name="1">
+            <block type="digital-pin">
+              <field name="value">3</field>
+            </block>
+          </value>
+          <value name="2">
+            <block type="digital-pin">
+              <field name="value">4</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+
+    <block type="BASIC:DIAL_SET_COUNTER">
+      <value name="0">
+        <block type="get">
+          <field name="name">dial</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">0</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="BASIC:DIAL_GET_COUNTER" />
+
+    <block type="BASIC:DIAL_IS_PRESSED" />
+
+  </category>
+
+  <category colour="#c7b300" name="Wireless">
+    <block type="set">
+      <field name="name">nrf</field>
+      <value name="value">
+        <block type="NRF_24:NEW_NRF">
+          <value name="0">
+            <block type="integer">
+              <field name="value">0</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block type="NRF_24:NRF_MSG_TX" >
+      <value name="0">
+        <block type="get">
+          <field name="name">nrf</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="string">
+          <field name="value"/>
+        </block>
+      </value>
+    </block>
+
+  <block type="NRF_24:NRF_MSG_RX" inline="true">
+      <value name="0">
+        <block type="get">
+          <field name="name">nrf</field>
+        </block>
+      </value>
+  </block>
+  <block type="NRF_24:NRF_MSG" inline="true">
+      <value name="0">
+        <block type="get">
+          <field name="name">nrf</field>
+        </block>
+      </value>
+  </block>
+
+  </category>
+
+  <sep/>
+
+<!--
+  <category name="Project" colour="#aaa"> custom="PROJECT"
+    <label text="Project Shortcuts Here"></label>
+  </category>
+-->
+
+  <category colour="#518c46" name="Plant">
+
+    <block type="EXTENDED:PLANT_MOISTURE_TEST_2"></block>
+    <block type="EXTENDED:PLANT_LIGHT_TEST_2"></block>
+
+    <block type="EXTENDED:PLANT_CHECK_SOIL_2">
+      <value name="0">
+        <block type="integer">
+          <field name="value">400</field>
+        </block>
+      </value>
+      <value name="1">
+        <block type="integer">
+          <field name="value">700</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="EXTENDED:PLANT_CHECK_LIGHT_2">
+      <value name="0">
+        <block type="integer">
+          <field name="value">500</field>
+        </block>
+      </value>
+    </block>
+
+    <block type="HANDLER:PLANT_MOISTURE_INDICATOR">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+    <block type="HANDLER:PLANT_LIGHT_INDICATOR">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+    <block type="HANDLER:PLANT_DRY_SYMBOL">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+    <block type="HANDLER:PLANT_DAMP_SYMBOL">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+    <block type="HANDLER:PLANT_WET_SYMBOL">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+    <block type="HANDLER:PLANT_DARK_SYMBOL">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+    <block type="HANDLER:PLANT_BRIGHT_SYMBOL">
+      <statement name="body"><block type="LED_MATRIX:SET_MATRIX"><value name="0"><block type="get"><field name="name">display</field></block></value><value name="1"><block type="binary"><field name="value">00000000</field></block></value><value name="2"><block type="binary"><field name="value">00000000</field></block></value><value name="3"><block type="binary"><field name="value">00000000</field></block></value><value name="4"><block type="binary"><field name="value">00000000</field></block></value><value name="5"><block type="binary"><field name="value">00000000</field></block></value><value name="6"><block type="binary"><field name="value">00000000</field></block></value><value name="7"><block type="binary"><field name="value">00000000</field></block></value><value name="8"><block type="binary"><field name="value">00000000</field></block></value><next><block type="BUILTIN:DELAY"><value name="0"><block type="integer"><field name="value">1000</field></block></value></block></next></block></statement>
+    </block>
+
+  </category>
+
+</xml>

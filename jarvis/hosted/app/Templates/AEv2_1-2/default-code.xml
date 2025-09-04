@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <!--
+  <block type="comment" id=".QNHu^$dJUb^Nss+]z7Z" x="306" y="76" deletable="false" movable="false">
+    <field name="text">TM</field>
+  </block>-->
+  <block type="art_electric" id="_0$P.I5TaeOdM!UJEGC(" deletable="false" movable="false" x="304" y="72">
+    <field name="NAME">My Project</field>
+  </block>
+</xml>

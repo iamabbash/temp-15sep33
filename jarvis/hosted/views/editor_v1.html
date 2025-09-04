@@ -1,0 +1,202 @@
+<!doctype HTML>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>TinkRworks</title>
+
+  <!-- dependencies -->
+  <script src="/js/blockly_compressed.js"></script>
+  <script src="/js/en.js"></script>
+  <link rel="stylesheet" type="text/css" href="/res/style_v1.css">
+  <link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <div class="dialogs">
+    <div class="modal" id="dialog1" style="display: none;">
+      <div class="modal2-container">
+        <div class="modal2-header" id="dialog1-header">
+          PLACEHOLDER
+        </div>
+        <div class="modal2-content" id="dialog1-text">
+          PLACEHOLDER
+        </div>
+        <div class="modal2-footer">
+          <button id="dialog1-ok" class="modal2-ok">OK</button>
+          <button id="dialog1-cancel" class="modal2-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="dialog2" style="display: none;">
+      <div class="modal3-container">
+        <div class="modal2-header" id="dialog2-header">
+          PLACEHOLDER
+        </div>
+        <div class="modal2-content" id="dialog2-text" style="display: block;">
+          PLACEHOLDER
+          <br /><br />
+        </div>
+        <div class="modal2-interactive" id="dialog2-interactive" style="display: none;">
+          <canvas class="modal2-canvas" id="dialog2-canvas"></canvas>
+          <progress class="modal2-progress" id="dialog2-progress" max="100" value="0">0%</progress>
+        </div>
+        <div class="modal2-footer">
+          <button id="dialog2-ok" class="modal2-button-centered" style="display: none;">OK</button>
+          <button id="dialog2-cancel" class="modal2-button-centered" style="display: none;">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-container">
+    <div id="site-topbar">
+      <div class="button-bar">
+        <img src="/res/icons/default.png" class="app-icon" id="project-icon">
+
+
+        <!--<div class="site-title" contenteditable="true">New Project</div>-->
+        <input type="text" id="project-title" />
+
+        <img id="locked" src="/res/unlocked.png" />
+
+        <div class="big-button" id="dashboard-button">
+          Dashboard<br>
+          <img src="/res/icons/38/uihome.png" class="button-icon">
+        </div>
+
+        <div class="big-button" id="download-button">
+          Save<br>
+          <img src="/res/icons/38/uidownload.png" class="button-icon">
+        </div>
+
+        <div class="big-button" id="upload-button">
+          <input type="file" id="file_upload" accept="application/xml" style="display: none;" />
+          Open<br>
+          <img src="/res/icons/38/uifolder.png" class="button-icon">
+        </div>
+
+        <!--<div class="button-spacer"></div>-->
+
+        <div class="big-button dropdown" id="connect-button">
+          <div class="status-circle" id="connect-status"></div>
+          Connect <br>
+          <img id="serial-icon-wireless" src="/res/icons/38/uibluetooth.png" class="button-icon icon-show">
+          <img id="serial-icon-wired" src="/res/icons/38/uiusb.png" class="button-icon icon-hidden">
+          <div class="dropdown-content" id="serial-mode-window">
+            <a id="serial-mode-wireless" class="dropdown-menu-item">wireless</a>
+            <a id="serial-mode-wired" class="dropdown-menu-item">wired</a>
+            <a id="serial-filter-code" class="dropdown-menu-item">filter</a>
+          </div>
+        </div>
+
+        <div class="big-button" id="build-button">
+          <div class="status-circle" id="build-status"></div>
+          Run <br>
+          <img src="/res/icons/38/uiplay.png" class="button-icon">
+        </div>
+
+        <div class="big-button" id="stop-button">
+          <div class="status-circle" id="board-status"></div>
+          Stop <br>
+          <img src="/res/icons/38/uistop.png" class="button-icon">
+        </div>
+        <!--
+        <div class="big-button" id="debug-button">
+          Debug <br>
+          <img src="/res/icons/38/uidebugger.png" class="button-icon">
+        </div>
+-->
+
+        <div class="button-spacer"></div>
+        <div class="big-button" id="update-button" style="display: none;">
+          Update <br>
+          <img src="/res/icons/38/uiupdate.png" class="button-icon">
+        </div>
+      </div>
+    </div>
+    <div id="save-alert" class="save-alert-hidden">
+      Error saving code. Please save locally by clicking the Save button.
+    </div>
+    <div id="site-main">
+      <div id="block-area"></div>
+    </div>
+    <!--
+    <div id="logo-overlay">
+      <img id="logo-img" src="/res/logo.png" width="220px" /><br>
+    </div>
+    -->
+    <div id="undo-overlay">
+      <div class="undo-redo-button" id="undo-button">&larr;</div><br>
+      <div class="undo-redo-button" id="redo-button">&rarr;</div>
+    </div>
+  </div>
+  <div id="console-container">
+    <div id="console-handle" class="console-handle-open">Serial Output</div>
+    <div id="console"><br></div>
+  </div>
+  <div id="notification" style="height: fit-content;">
+    <div id="notification-dismiss">X</div>
+    <div style="position: absolute; top: 10px; left: 10px;">
+      <img src="/res/icons/50/uiwarning.png" width="50px" />
+    </div>
+    <div id="notification-text" style="margin-left: 80px; margin-top: 22px;">
+      Error uploading.
+    </div>
+    <br />
+  </div>
+  </div>
+  <span id="tooltiptext"></span>
+
+  <!-- ******** BROWSER SUPPORT CHECK ********* -->
+  <style>
+    #browser-support {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: white;
+      background-color: red;
+      padding: 4px;
+      border-bottom: 1px solid white;
+    }
+
+    .browser-support-hidden {
+      display: none;
+    }
+  </style>
+  <div id="browser-support" class="browser-support-hidden">
+    To use TinkRcode, you need to use a computer with latest version of Chrome. <br> <a
+      href="https://www.google.com/chrome/">Click here to get Chrome</a>.
+  </div>
+
+  <script>
+    if (!navigator["bluetooth"]) {
+      var el = document.getElementById("browser-support");
+      if (el) {
+        el.className = "";
+      }
+    }
+  </script>
+  <!-- **************************************** -->
+  <!-- app code -->
+  <script src="/app/hulk.js"></script>
+  <script src="/app/banner_v1.js"></script>
+  <script>
+    var TINKRCODE_PROJECT_ID = '{{{TINKRCODE_PROJECT_ID}}}';
+    var TINKRCODE_PROJECT_JSON = {{{TINKRCODE_PROJECT_JSON}}};
+    var TINKRCODE_TOOLBOX = '{{{TINKRCODE_TOOLBOX}}}';
+    var TINKRCODE_USER_CODE = '{{{TINKRCODE_USER_CODE}}}';
+    var IMPERSONATE_LOGIN_ID = {{{IMPERSONATE_LOGIN_ID}}};
+
+    // run webapp
+    TinkRcodeSite_V1.main();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!doctype HTML>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>TinkRworks | Cloud-based coding platform</title>
+
+	<meta property="keywords"
+		content="tinkrworks,tinkrcode,tinkrer,science,technology,art,coding,blocks,STEM,educators,hands-on,learning,schools,sign-in,tinkercode,tinkerworks,tinker" />
+	<meta property="description"
+		content="TinkRcode is a cloud-based coding platform developed by TinkRworks. Transforming learners to innovators.">
+
+	<meta property="og:site_name" content="TinkRcode" />
+	<meta property="og:title" content="TinkRcode" />
+	<meta property="og:url" content="https://tinkrcode.com/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:description"
+		content="TinkRworks is a K-8 STEAM education provider focused on transforming learners to innovators.  Delivering hands-on, project-based STEAM kits to schools, organizations and consumers." />
+	<meta property="og:image"
+		content="http://static1.squarespace.com/static/5bc634b229f2cc38d7818d75/t/5bd9d97d40ec9a47eca42b62/1541003655046/website_logo.png?format=1500w" />
+	<meta property="og:image:width" content="1500" />
+	<meta property="og:image:height" content="393" />
+	<meta itemprop="name" content="TinkRcode" />
+	<meta itemprop="url" content="https://tinkrcode.com/" />
+	<meta itemprop="description"
+		content="TinkRworks is a K-8 STEAM education provider focused on transforming learners to innovators.  Delivering hands-on, project-based STEAM kits to schools, organizations and consumers." />
+	<meta itemprop="thumbnailUrl"
+		content="http://static1.squarespace.com/static/5bc634b229f2cc38d7818d75/t/5bd9d97d40ec9a47eca42b62/1541003655046/website_logo.png?format=1500w" />
+
+	<meta name="robots" content="all" />
+
+	<link rel="stylesheet" href="/res/pure.css">
+	<link rel="stylesheet" href="/res/common.css">
+	<link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+		rel="stylesheet">
+</head>
+
+<body>
+	<div id="global-topbar"></div>
+	<div id="lang-dropdown"></div>
+	<div position="Login" id="announcement-banner"></div>
+
+	<!-- Timeout message section -->
+	<div id="framing" class="hidden">
+		<div id="content" class="width-440p">
+			<div id="timeout-message" class="hidden centered">
+				<h2>Your session has timed out and ended</h2>
+				<br />
+				<a href="/code" class="pure-button pure-button-secondary">Click here to log back in</a>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- New Login Tiles -->
+	<div class="login-options">
+		<span id="translatekey" data-langkey="SIGN_IN_AS" class="login-heading"></span>
+
+		<div class="login-tiles-row">
+			<a class="login-tile tile1" href="/signin">
+				<img src="/res/icons/dashboard/Teacher_Admin_Signin.svg" />
+				<span id="translatekey" data-langkey="TEACHER_ADMIN"></span>
+			</a>
+
+			<a class="login-tile tile2" href="/code">
+				<img src="/res/icons/dashboard/studentsSignin.svg" />
+				<span id="translatekey" data-langkey="STUDENT"></span>
+			</a>
+		</div>
+	</div>
+
+	<script src="/app/spiderman.js"></script>
+	<script type="text/javascript" src="/js/constants.js"></script>
+	<script>
+		function checkHash() {
+			if (window.location.hash === '#timeout') {
+				document.getElementById('login-options').classList.add('hidden');
+				document.getElementById('framing').classList.remove('hidden');
+			}
+		}
+
+		window.onload = checkHash;
+		window.onhashchange = checkHash;
+	</script>
+
+</body>
+
+</html>
